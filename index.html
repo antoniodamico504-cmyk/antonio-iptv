@@ -54,11 +54,16 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .hub-box{flex:1;height:78px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;border:3px solid transparent;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .hub-box.focused{border-color:#ffd000;transform:scale(1.05);box-shadow:0 0 24px rgba(255,208,0,.7)}
 .shelf-row{display:flex;gap:18px;overflow:hidden}
-.card{width:225px;height:385px;background:var(--panel);border-radius:14px;overflow:hidden;border:3px solid transparent;flex-shrink:0;display:flex;flex-direction:column;position:relative}
-.card.focused{border-color:var(--accent);transform:scale(1.04);box-shadow:0 12px 28px rgba(0,0,0,.6)}
+.card{width:225px;height:385px;background:var(--panel);border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.15);flex-shrink:0;display:flex;flex-direction:column;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.card.focused{border-color:var(--accent);transform:scale(1.05);box-shadow:0 16px 36px rgba(0,0,0,.75),0 0 22px var(--accent)}
 .card img{width:100%;height:335px;object-fit:cover;background:rgba(255,255,255,.08)}
-.card-q{position:absolute;top:10px;right:10px;background:#ffd000;color:#001440;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:900}
-.card-t{padding:8px 10px;font-size:calc(17px * var(--scale));font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-q{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#ffd000,#ff9900);color:#001440;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.card-t{padding:9px 12px;font-size:calc(17px * var(--scale));font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
+
+
+
+
+
 #live-view{flex:1;display:none;height:100%;padding:20px 36px;gap:20px}
 #live-cats{width:270px;background:var(--panel);border-radius:var(--rad);border:2px solid var(--border);padding:16px 12px}
 #live-chs{width:460px;background:var(--panel);border-radius:var(--rad);border:2px solid var(--border);padding:16px 12px}
@@ -527,15 +532,24 @@ function fetchActorPic(name,idx){
     .catch(function(){});
 }
 
+function renderEpisodes(){
+  const st=Math.max(0,Math.min(S.ep.length-4,S.epIdx-1));
+  document.getElementById('ep-box').innerHTML=S.ep.slice(st,st+4).map(function(e,i){
+    const real=st+i;
+    return'<div class="ep-b" data-ei="'+real+'">Ep '+(real+1)+'/'+S.ep.length+': '+e.epTitle+'</div>';
+  }).join('');
+}
+
 function selSeason(sKey){
-  S.curSeason=sKey;
-  document.getElementById('sea-box').innerHTML=S.seasons.slice(0,4).map(function(k){return'<div class="sea-b '+(k===sKey?'selected':'')+'" data-sk="'+k+'">Stagione '+k+'</div>';}).join('');
+  S.curSeason=sKey;S.epIdx=0;
+  const stS=Math.max(0,Math.min(S.seasons.length-4,S.seaIdx-1));
+  document.getElementById('sea-box').innerHTML=S.seasons.slice(stS,stS+4).map(function(k){return'<div class="sea-b '+(k===sKey?'selected':'')+'" data-sk="'+k+'">Stagione '+k+'</div>';}).join('');
   S.ep=S.epMap[sKey]||new Array();
-  document.getElementById('ep-box').innerHTML=S.ep.slice(0,4).map(function(e,i){return'<div class="ep-b" data-ei="'+i+'">Ep '+(i+1)+': '+e.epTitle+'</div>';}).join('');
+  renderEpisodes();
 }
 
 async function openDet(it){
-  if(!it)return;S.det=it;S.ep=new Array();S.ca=new Array();S.seasons=new Array();S.epMap={};
+  if(!it)return;S.det=it;S.ep=new Array();S.ca=new Array();S.seasons=new Array();S.epMap={};S.epIdx=0;S.seaIdx=0;
   document.getElementById('detail-view').style.display='flex';
   document.getElementById('det-img').src=it.img||'';
   document.getElementById('det-t').textContent=it.name;
@@ -562,6 +576,11 @@ async function openDet(it){
         const arr=Array.isArray(nf.episodes[k])?nf.episodes[k]:Object.values(nf.episodes[k]||{});
         S.epMap[k]=arr.map(function(ep){return{name:it.name+' S'+k+'E'+(ep.episode_num||''),epTitle:ep.title||('Episodio '+(ep.episode_num||'')),img:it.img,url:S.cr.srv+'/series/'+S.cr.u+'/'+S.cr.p+'/'+ep.id+'.'+(ep.container_extension||'mp4')};});
       });
+      if(S.seasons.length>0)selSeason(S.seasons.at(0));
+    }
+  }catch(e){document.getElementById('det-p').textContent='Pronto.';}
+}
+
       if(S.seasons.length>0)selSeason(S.seasons.at(0));
     }
   }catch(e){document.getElementById('det-p').textContent='Pronto.';}
@@ -637,23 +656,40 @@ document.addEventListener('keydown',function(e){
     if(e.key==='Enter'){const el=it.item(S.f);if(el.dataset.s==='theme'){S.cfg.th=(S.cfg.th+1)%TH.length;applyCfg();}else if(el.dataset.s==='layout'){S.cfg.lay=(S.cfg.lay+1)%2;applyCfg();}else if(el.dataset.s==='stream'){S.cfg.st=(S.cfg.st+1)%ST.length;applyCfg();}else if(el.dataset.s==='font'){S.cfg.fn=(S.cfg.fn+1)%FN.length;applyCfg();}else el.click();}
     upd();return;
   }
-  if(S.z==='detail'){
+    if(S.z==='detail'){
     const b=document.querySelectorAll('#det-btns .btn-x,#cast-row .cast-c,#sea-box .sea-b,#ep-box .ep-b');
-    if(e.key==='ArrowRight')S.f=(S.f+1)%b.length;
-    if(e.key==='ArrowLeft')S.f=(S.f-1+b.length)%b.length;
-    if(e.key==='ArrowDown')S.f=Math.min(b.length-1,S.f+1);
-    if(e.key==='ArrowUp')S.f=Math.max(0,S.f-1);
-    if(e.key==='Enter'){
-      const el=b.item(S.f);
+    const cur=b.item(S.f);
+    if(e.key==='ArrowDown'){
+      if(cur&&cur.classList.contains('ep-b')){
+        if(S.epIdx<S.ep.length-1){S.epIdx++;renderEpisodes();const nb=document.querySelectorAll('#det-btns .btn-x,#cast-row .cast-c,#sea-box .sea-b,#ep-box .ep-b');for(let i=0;i<nb.length;i++)if(Number(nb.item(i).dataset.ei)===S.epIdx)S.f=i;}
+      }else if(cur&&cur.classList.contains('sea-b')){
+        if(S.seaIdx<S.seasons.length-1){S.seaIdx++;selSeason(S.seasons.at(S.seaIdx));}
+      }else{S.f=Math.min(b.length-1,S.f+1);}
+    }else if(e.key==='ArrowUp'){
+      if(cur&&cur.classList.contains('ep-b')){
+        if(S.epIdx>0){S.epIdx--;renderEpisodes();const nb=document.querySelectorAll('#det-btns .btn-x,#cast-row .cast-c,#sea-box .sea-b,#ep-box .ep-b');for(let i=0;i<nb.length;i++)if(Number(nb.item(i).dataset.ei)===S.epIdx)S.f=i;}
+        else{S.f=Math.max(0,S.f-1);}
+      }else if(cur&&cur.classList.contains('sea-b')){
+        if(S.seaIdx>0){S.seaIdx--;selSeason(S.seasons.at(S.seaIdx));}
+        else{S.f=Math.max(0,S.f-1);}
+      }else{S.f=Math.max(0,S.f-1);}
+    }else if(e.key==='ArrowRight'){
+      if(cur&&cur.classList.contains('sea-b')){S.epIdx=0;renderEpisodes();S.f=3+S.ca.length+Math.min(4,S.seasons.length);}
+      else{S.f=(S.f+1)%b.length;}
+    }else if(e.key==='ArrowLeft'){
+      if(cur&&cur.classList.contains('ep-b')){S.f=3+S.ca.length;}
+      else{S.f=(S.f-1+b.length)%b.length;}
+    }else if(e.key==='Enter'){
       if(S.f===0){if(S.det.url)playIt(S.det);else if(S.ep.at(0))playIt(S.ep.at(0));}
       else if(S.f===1){if(!S.fav.some(function(x){return x.name===S.det.name;})){S.fav.push(S.det);localStorage.setItem('skyq_perm_favs',JSON.stringify(S.fav));}}
       else if(S.f===2){document.getElementById('detail-view').style.display='none';S.z='ch';}
-      else if(el&&el.classList.contains('cast-c'))openAct(el.textContent);
-      else if(el&&el.classList.contains('sea-b')){selSeason(el.dataset.sk);S.f=3+S.ca.length+Math.min(4,S.seasons.length);}
-      else if(el&&el.classList.contains('ep-b')){const ep=S.ep.at(Number(el.dataset.ei));if(ep)playIt(ep);}
+      else if(cur&&cur.classList.contains('cast-c'))openAct(cur.textContent);
+      else if(cur&&cur.classList.contains('sea-b')){S.seaIdx=S.seasons.indexOf(cur.dataset.sk);selSeason(cur.dataset.sk);S.f=3+S.ca.length+Math.min(4,S.seasons.length);}
+      else if(cur&&cur.classList.contains('ep-b')){const ep=S.ep.at(Number(cur.dataset.ei));if(ep)playIt(ep);}
     }
     upd();return;
   }
+
   if(S.z==='actor'){
     const b=document.querySelectorAll('#act-back,#act-grid .card');
     if(e.key==='ArrowRight')S.f=Math.min(b.length-1,S.f+1);if(e.key==='ArrowLeft')S.f=Math.max(0,S.f-1);
