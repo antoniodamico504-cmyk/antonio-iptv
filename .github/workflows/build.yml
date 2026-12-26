@@ -13,7 +13,8 @@ jobs:
       - name: Create iptvL Icon and Package WGT
         run: |
           pip install pillow
-          python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(117,117),'#090d16'); d=ImageDraw.Draw(img); d.rounded_rectangle([4,4,113,113],radius=24,outline='#00a8e1',width=4); d.text((34,50),'iptvL',fill='#ffffff'); img.save('icon.png')"
+          python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(117,117),'#080d1a'); d=ImageDraw.Draw(img); d.rounded_rectangle([3,3,114,114],radius=22,outline='#00a8e1',width=3); d.rounded_rectangle([36,24,81,52],radius=5,outline='#00a8e1',width=3); d.line([(50,52),(50,58),(67,58),(67,52)],fill='#00a8e1',width=3); d.line([(42,58),(75,58)],fill='#00a8e1',width=3); d.text((34,68),'SAMSUNG',fill='#ffffff'); d.text((43,86),'iptvL',fill='#38bdf8'); img.save('icon.png')"
+
           zip -r iptvL.wgt config.xml index.html icon.png
       - name: Publish Release
         uses: softprops/action-gh-release@v2
