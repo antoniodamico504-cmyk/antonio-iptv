@@ -541,7 +541,8 @@ document.addEventListener('keydown',function(e){
     if(S.z!=='nav'){S.z='nav';S.f=0;upd();return;}
   }
   if(document.body.classList.contains('fs')){showOSD();if(e.key==='ArrowRight')S.f=(S.f+1)%4;if(e.key==='ArrowLeft')S.f=(S.f+3)%4;if(e.key==='Enter')pAct(document.querySelectorAll('#osd .pb')[S.f].dataset.act);upd();return;}
-  if(S.z==='settings'){
+  if(S.z==='settings'){const it=document.querySelectorAll('#settings-view .s-opt,#settings-view .in-f,#settings-view .btn-x');if(it[S.f]){it[S.f].classList.add('focused');if(it[S.f].tagName==='INPUT')it[S.f].focus();else if(document.activeElement)document.activeElement.blur();}}
+
     const it=document.querySelectorAll('#settings-view .s-opt,#settings-view .in-f,#settings-view .btn-x');
     if(e.key==='ArrowDown')S.f=(S.f+1)%it.length;if(e.key==='ArrowUp')S.f=(S.f-1+it.length)%it.length;
     if(e.key==='Enter'){const el=it[S.f];if(el.dataset.s==='theme'){S.cfg.th=(S.cfg.th+1)%TH.length;applyCfg();}else if(el.dataset.s==='layout'){S.cfg.lay=(S.cfg.lay+1)%2;applyCfg();}else if(el.dataset.s==='stream'){S.cfg.st=(S.cfg.st+1)%ST.length;applyCfg();}else if(el.dataset.s==='font'){S.cfg.fn=(S.cfg.fn+1)%FN.length;applyCfg();}else el.click();}
