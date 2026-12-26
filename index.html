@@ -9,10 +9,9 @@
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
 body{background:radial-gradient(circle at 50% 0%,#1a2b56 0%,#090e1d 55%,#040711 100%);color:#f8fafc;font-family:'Segoe UI',sans-serif;width:1920px;height:1080px;overflow:hidden;display:flex;flex-direction:column}
 body.playing,body.playing #main,body.playing #live-view,body.playing #live-right,body.playing #video-box{background:transparent !important}
-body.fs #topbar,body.fs #live-cats,body.fs #live-chs,body.fs #live-info,body.fs #home-view,body.fs #grid-view,body.fs #detail-view{display:none !important}
+body.fs #topbar,body.fs #live-cats,body.fs #live-chs,body.fs #live-info,body.fs #tv-stand,body.fs #home-view,body.fs #grid-view,body.fs #detail-view{display:none !important}
 body.fs #main,body.fs #live-view,body.fs #live-right{padding:0 !important;width:1920px !important;height:1080px !important}
 body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none;border-radius:0;z-index:900}
-/* Topbar stile Lumora */
 #topbar{height:92px;padding:0 54px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,10,22,.85);border-bottom:1px solid rgba(0,168,225,.2);z-index:30}
 .logo{font-size:38px;font-weight:900;letter-spacing:1.5px;color:#fff;text-shadow:0 0 22px rgba(0,168,225,.9)}.logo span{color:#00a8e1}
 .nav-bar{display:flex;gap:14px}
@@ -20,7 +19,6 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .nav-pill.active{background:rgba(0,168,225,.22);color:#fff}
 .nav-pill.focused{background:linear-gradient(90deg,#006699,#00a8e1);border-color:#7dd3fc;color:#fff;box-shadow:0 0 22px rgba(0,168,225,.45)}
 #main{flex:1;height:988px;overflow:hidden;display:flex;flex-direction:column}
-/* Home View cinematografica */
 #home-view{flex:1;padding:32px 54px;display:flex;flex-direction:column;gap:28px;overflow:hidden}
 #hero-banner{height:360px;border-radius:26px;background:linear-gradient(90deg,#0b152e 35%,rgba(11,21,46,.4) 100%),#16264d;border:2px solid rgba(0,168,225,.3);padding:44px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
 #hero-bg{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;opacity:.45;mask-image:linear-gradient(90deg,transparent,#000)}
@@ -35,10 +33,9 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .m-card.focused{border-color:#00a8e1;transform:scale(1.04);box-shadow:0 12px 30px rgba(0,168,225,.5)}
 .m-card img{width:100%;height:325px;object-fit:cover;background:#162447}
 .m-card-t{padding:12px 14px;font-size:19px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Live TV stile Lumora */
 #live-view{flex:1;display:none;height:100%;padding:24px 44px;gap:24px}
-#live-cats{width:310px;background:rgba(10,16,34,.88);border-radius:22px;border:1px solid rgba(255,255,255,.07);padding:20px 14px}
-#live-chs{width:540px;background:rgba(12,20,42,.92);border-radius:22px;border:1px solid rgba(255,255,255,.07);padding:20px 14px}
+#live-cats{width:300px;background:rgba(10,16,34,.88);border-radius:22px;border:1px solid rgba(255,255,255,.07);padding:20px 14px}
+#live-chs{width:520px;background:rgba(12,20,42,.92);border-radius:22px;border:1px solid rgba(255,255,255,.07);padding:20px 14px}
 .box-head{font-size:17px;font-weight:800;color:#00a8e1;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;padding-left:12px}
 .ch-row{height:72px;padding:10px 16px;border-radius:14px;margin-bottom:8px;display:flex;align-items:center;gap:14px;border:2px solid transparent;color:#cbd5e1}
 .ch-row.selected{background:rgba(0,168,225,.2);color:#38bdf8}
@@ -47,14 +44,13 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .ch-meta{flex:1;overflow:hidden}
 .ch-t{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-epg{font-size:16px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-#live-right{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-#video-box{width:100%;height:560px;background:#000;border-radius:22px;border:2px solid rgba(0,168,225,.35);overflow:hidden}
+#live-right{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+#video-box{width:680px;height:382px;background:#000;border-radius:14px;border:5px solid #1e293b;box-shadow:0 0 0 1px rgba(0,168,225,.5),0 18px 40px rgba(0,0,0,.85);overflow:hidden}
 #av-player{width:100%;height:100%}
-#live-info{background:rgba(12,20,42,.92);border-radius:22px;border:1px solid rgba(0,168,225,.25);padding:24px 30px}
+#live-info{width:100%;background:rgba(12,20,42,.92);border-radius:22px;border:1px solid rgba(0,168,225,.25);padding:24px 30px}
 #li-title{font-size:30px;font-weight:800;color:#fff;margin-bottom:8px}
 #li-now{font-size:21px;color:#38bdf8;font-weight:700;margin-bottom:6px}
 #li-next{font-size:19px;color:#94a3b8}
-/* Grid Film/Serie & Dettagli */
 #grid-view{flex:1;display:none;flex-direction:column;padding:24px 54px;overflow:hidden}
 #search-wrap{display:none;margin-bottom:18px}
 #search-box{width:100%;background:#070c1a;border:3px solid #1e293b;border-radius:16px;padding:15px 24px;font-size:22px;color:#fff;outline:none}
@@ -64,7 +60,6 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .c-pill.selected{background:rgba(0,168,225,.25);color:#38bdf8}
 .c-pill.focused{background:#00a8e1;color:#fff;border-color:#fff}
 .vod-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-/* Detail Modal stile Lumora */
 #detail-view{position:fixed;inset:92px 0 0 0;background:rgba(6,10,22,.97);z-index:100;display:none;padding:48px 70px;gap:48px}
 #det-poster{width:380px;height:560px;border-radius:22px;object-fit:cover;background:#162447;border:2px solid rgba(0,168,225,.35)}
 #det-body{flex:1;display:flex;flex-direction:column;justify-content:space-between}
@@ -73,7 +68,6 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 #ep-list{display:flex;flex-wrap:wrap;gap:12px;max-height:220px;overflow:hidden}
 .ep-btn{padding:14px 22px;border-radius:14px;background:#111c38;border:2px solid transparent;font-size:19px;font-weight:700;color:#e2e8f0}
 .ep-btn.focused{background:#00a8e1;border-color:#fff;color:#fff}
-/* Setup */
 #setup-screen{position:fixed;inset:0;background:radial-gradient(circle at center,#1a2b56 0%,#050812 100%);z-index:500;display:flex;align-items:center;justify-content:center}
 .setup-card{width:880px;background:#0c1428;border:2px solid rgba(0,168,225,.4);border-radius:28px;padding:48px}
 .setup-card h1{font-size:42px;color:#fff;margin-bottom:8px}.setup-card h1 span{color:#00a8e1}
@@ -130,7 +124,10 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
     <div id="live-cats"><div class="box-head">Categorie</div><div id="cat-list"></div></div>
     <div id="live-chs"><div class="box-head">Canali</div><div id="ch-list"></div></div>
     <div id="live-right">
-      <div id="video-box"><object id="av-player" type="application/avplayer"></object></div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div id="video-box"><object id="av-player" type="application/avplayer"></object></div>
+        <div id="tv-stand" style="display:flex;flex-direction:column;align-items:center"><div style="width:20px;height:14px;background:linear-gradient(180deg,#1e293b,#475569)"></div><div style="width:150px;height:20px;background:#0f172a;border:1px solid rgba(0,168,225,.5);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;letter-spacing:3px;color:#fff">SAMSUNG</div></div>
+      </div>
       <div id="live-info">
         <div id="li-title">Seleziona un canale</div>
         <div id="li-now">In onda: —</div>
@@ -178,7 +175,7 @@ const S={
 function setRect(){
   try{
     if(document.body.classList.contains('fs'))webapis.avplay.setDisplayRect(0,0,1920,1080);
-    else webapis.avplay.setDisplayRect(942,116,934,560);
+    else webapis.avplay.setDisplayRect(1054,116,680,382);
   }catch(e){}
 }
 
@@ -431,34 +428,35 @@ document.addEventListener('keydown',function(e){
     else if(S.zone==='ch'){if(S.tab==='live')S.zone='cat';else{S.sch=Math.max(0,S.sch-1);renderGrid();}}
     else if(S.zone==='cat'&&S.tab!=='live'&&S.sc>0){S.sc--;S.sch=0;filterList();renderGrid();}
   }else if(e.key==='ArrowDown'){
-    if(S.zone==='nav'){S.zone=S.tab==='home'?'home':S.tab==='search'?'search':'cat';S.f=0;}
-    else if(S.zone==='cat'&&S.tab==='live'){S.sc=Math.min(S.curCats.length-1,S.sc+1);S.sch=0;filterList();renderLive();}
-    else if(S.zone==='cat'&&S.tab!=='live')S.zone='ch';
-    else if(S.zone==='ch'){S.sch=Math.min(S.curList.length-1,S.sch+(S.tab==='live'?1:6));S.tab==='live'?renderLive():renderGrid();}
-    else if(S.zone==='search')S.zone='ch';
-  }else if(e.key==='ArrowUp'){
-    if(S.zone==='home'||S.zone==='search'){S.zone='nav';S.f=0;}
-    else if(S.zone==='cat'&&S.tab==='live'){if(S.sc===0){S.zone='nav';S.f=1;}else{S.sc--;S.sch=0;filterList();renderLive();}}
-    else if(S.zone==='cat'&&S.tab!=='live'){S.zone='nav';S.f=2;}
-    else if(S.zone==='ch'){if(S.tab==='live'){if(S.sch===0){S.zone='nav';S.f=1;}else{S.sch--;renderLive();}}else{if(S.sch<6)S.zone='cat';else{S.sch-=6;renderGrid();}}}
-  }else if(e.key==='Enter'){
-    if(S.zone==='nav')switchTab(document.querySelectorAll('.nav-pill')[S.f].dataset.tab);
-    else if(S.zone==='home')switchTab(S.f===0?'live':'vod');
-    else if(S.zone==='ch'){
-      const item=S.curList[S.sch];
-      if(item){
-        if(S.tab==='live'){if(S.curUrl===item.url){document.body.classList.toggle('fs');setRect();}else playItem(item);}
-        else openDetail(item);
-      }
-    }
-  }
-  upd();
+if(S.zone==='nav'){S.zone=S.tab==='home'?'home':S.tab==='search'?'search':'cat';S.f=0;}
+else if(S.zone==='cat'&&S.tab==='live'){S.sc=Math.min(S.curCats.length-1,S.sc+1);S.sch=0;filterList();renderLive();}
+else if(S.zone==='cat'&&S.tab!=='live')S.zone='ch';
+else if(S.zone==='ch'){S.sch=Math.min(S.curList.length-1,S.sch+(S.tab==='live'?1:6));S.tab==='live'?renderLive():renderGrid();}
+else if(S.zone==='search')S.zone='ch';
+}else if(e.key==='ArrowUp'){
+if(S.zone==='home'||S.zone==='search'){S.zone='nav';S.f=0;}
+else if(S.zone==='cat'&&S.tab==='live'){if(S.sc===0){S.zone='nav';S.f=1;}else{S.sc--;S.sch=0;filterList();renderLive();}}
+else if(S.zone==='cat'&&S.tab!=='live'){S.zone='nav';S.f=2;}
+else if(S.zone==='ch'){if(S.tab==='live'){if(S.sch===0){S.zone='nav';S.f=1;}else{S.sch--;renderLive();}}else{if(S.sch<6)S.zone='cat';else{S.sch-=6;renderGrid();}}}
+}else if(e.key==='Enter'){
+if(S.zone==='nav')switchTab(document.querySelectorAll('.nav-pill')[S.f].dataset.tab);
+else if(S.zone==='home')switchTab(S.f===0?'live':'vod');
+else if(S.zone==='ch'){
+const item=S.curList[S.sch];
+if(item){
+if(S.tab==='live'){if(S.curUrl===item.url){document.body.classList.toggle('fs');setRect();}else playItem(item);}
+else openDetail(item);
+}
+}
+}
+upd();
 });
 
 if(S.creds&&S.creds.srv){document.getElementById('inp-server').value=S.creds.srv;document.getElementById('inp-user').value=S.creds.u||'';document.getElementById('inp-pass').value=S.creds.p||'';connect(S.creds.srv,S.creds.u,S.creds.p);}else{upd();}
 </script>
 </body>
 </html>
+
 
 
 
