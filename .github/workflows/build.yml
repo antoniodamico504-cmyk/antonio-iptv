@@ -1,4 +1,4 @@
-name: Build Tizen WGT
+name: Build iptvL WGT
 on:
   push:
     branches: [ main ]
@@ -10,14 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate Icon and Package WGT
+      - name: Create iptvL Icon and Package WGT
         run: |
-          python3 -c "import zlib,struct;w=h=117;raw=b''.join(b'\x00'+b'\x38\xbd\xf8\xff'*w for _ in range(h));c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));open('icon.png','wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+c(b'IDAT',zlib.compress(raw))+c(b'IEND',b''))"
-          zip -r ScreenIPTV.wgt config.xml index.html icon.png
+          pip install pillow
+          python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(117,117),'#090d16'); d=ImageDraw.Draw(img); d.rounded_rectangle([4,4,113,113],radius=24,outline='#00a8e1',width=4); d.text((34,50),'iptvL',fill='#ffffff'); img.save('icon.png')"
+          zip -r iptvL.wgt config.xml index.html icon.png
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: ScreenIPTV v1.0.${{ github.run_number }}
-          files: ScreenIPTV.wgt
+          tag_name: v2.0.${{ github.run_number }}
+          name: iptvL v2.0.${{ github.run_number }}
+          files: iptvL.wgt
 
