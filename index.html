@@ -152,6 +152,23 @@ if(S.zone==='setup'){const it=document.querySelectorAll('#setup-screen .field,#s
 else if(S.zone==='nav'){const n=document.querySelectorAll('.nav-btn');if(n[S.f])n[S.f].classList.add('focused');}
 else if(S.zone==='cat'){const st=Math.max(0,S.sc-5);const c=document.querySelectorAll('#cat-list .list-item');if(c[S.sc-st])c[S.sc-st].classList.add('focused');}
 else if(S.zone==='ch'){const st=Math.max(0,S.sch-5);const c=document.querySelectorAll('#ch-list .list-item');if(c[S.sch-st])c[S.sch-st].classList.add('focused');}
-}
+}document.getElementById('btn-load').onclick=function(){load(document.getElementById('inp-server').value.trim(),document.getElementById('inp-user').value.trim(),document.getElementById('inp-pass').value.trim());};
+document.getElementById('btn-demo').onclick=function(){S.m3u=false;S.all=[{name:'Big Buck Bunny HD',cat:'Demo',type:'live',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},{name:'Elephants Dream HD',cat:'Demo',type:'vod',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'}];S.cats=[{category_id:'all',category_name:'Tutti'}];openApp();};
+document.querySelectorAll('.nav-btn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.nav-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');S.tab=b.dataset.tab;S.sc=0;S.sch=0;if(S.tab==='settings'){try{webapis.avplay.stop();}catch(e){}document.getElementById('setup-screen').style.display='flex';S.zone='setup';S.f=0;}else if(!S.m3u&&S.creds&&S.creds.u){load(S.creds.srv,S.creds.u,S.creds.p);}else{buildCats();renderCats();filterCh();}upd();};});
+document.addEventListener('keydown',function(e){
+if(e.keyCode===10009||e.key==='Escape'||e.key==='Backspace'){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;e.preventDefault();if(document.body.classList.contains('fs')){document.body.classList.remove('fs');setRect();return;}}
+if(S.zone==='setup'){const it=document.querySelectorAll('#setup-screen .field,#setup-screen .btn');if(e.key==='ArrowDown')S.f=(S.f+1)%it.length;if(e.key==='ArrowUp')S.f=(S.f-1+it.length)%it.length;if(e.key==='Enter'&&it[S.f])it[S.f].click();upd();return;}
+if(e.key==='ArrowRight'){if(S.zone==='nav')S.zone='cat';else if(S.zone==='cat')S.zone='ch';}
+else if(e.key==='ArrowLeft'){if(S.zone==='ch')S.zone='cat';else if(S.zone==='cat'){S.zone='nav';S.f=0;}}
+else if(e.key==='ArrowDown'){if(S.zone==='nav')S.f=(S.f+1)%5;if(S.zone==='cat')selCat(Math.min(S.cats.length-1,S.sc+1));if(S.zone==='ch'){S.sch=Math.min(S.filt.length-1,S.sch+1);renderCh();}}
+else if(e.key==='ArrowUp'){if(S.zone==='nav')S.f=(S.f-1+5)%5;if(S.zone==='cat')selCat(Math.max(0,S.sc-1));if(S.zone==='ch'){S.sch=Math.max(0,S.sch-1);renderCh();}}
+else if(e.key==='Enter'){if(S.zone==='nav')document.querySelectorAll('.nav-btn')[S.f].click();else if(S.zone==='ch'){const c=S.filt[S.sch];if(c){if(S.cur===c.url){document.body.classList.toggle('fs');setRect();}else play(c.url,c.name);}}}
+upd();
+});
+if(S.creds&&S.creds.srv){document.getElementById('inp-server').value=S.creds.srv;document.getElementById('inp-user').value=S.creds.u||'';document.getElementById('inp-pass').value=S.creds.p||'';load(S.creds.srv,S.creds.u,S.creds.p);}else{upd();}
+</script>
+</body>
+</html>
+
 
 
