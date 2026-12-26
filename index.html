@@ -21,7 +21,8 @@ body.t-paramount{--bg:radial-gradient(circle at 50% 0%,#0066ff 0%,#0033aa 55%,#0
 body.t-disney{--bg:radial-gradient(circle at 75% 15%,#25418c 0%,#16285c 55%,#0e1b42 100%);--side:rgba(18,34,78,.96);--panel:rgba(26,48,108,.92);--accent:#00b4ff;--sub:#bae6fd;--border:rgba(0,180,255,.45);--focus-bg:linear-gradient(90deg,#0077b6,#00b4ff);--focus-txt:#ffffff}
 body.l-classic{--rad:6px}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;width:1920px;height:1080px;overflow:hidden;display:flex}
+body.playing,body.playing #main,body.playing #live-view,body.playing #live-right,body.playing #video-box{background:transparent !important}
+
 body.playing,body.playing #main,body.playing #live-view,body.playing #live-right,body.playing #video-box{background:transparent !important}
 body.fs #sidebar,body.fs #live-cats,body.fs #live-chs,body.fs #live-info,body.fs #tv-stand,body.fs #home-view,body.fs #grid-view,body.fs #detail-view,body.fs #actor-view,body.fs #settings-view{display:none !important}
 body.fs.ch-open #live-chs{display:block !important;position:fixed;left:44px;top:44px;bottom:44px;width:520px;z-index:960;background:rgba(0,28,88,.96);border:3px solid #ffd000;box-shadow:0 20px 60px rgba(0,0,0,.7)}
