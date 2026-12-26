@@ -96,7 +96,8 @@ async function loadXtream(server, user, pass) {
   msg.textContent = 'Connessione in corso...';
   try {
     server = server.replace(/\/$/, '');
-    if (!user) {
+        if (!user || server.includes('get.php') || server.includes('.m3u')) {
+
       const res = await fetch(server);
       const txt = await res.text();
       parseM3U(txt);
