@@ -1,4 +1,4 @@
-name: Build iptvL WGT
+name: Build SkyQ WGT
 on:
   push:
     branches: [ main ]
@@ -10,16 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create iptvL Icon and Package WGT
+      - name: Create Sky Q Icon and Package WGT
         run: |
           pip install pillow
-          python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(117,117),'#080d1a'); d=ImageDraw.Draw(img); d.rounded_rectangle([3,3,114,114],radius=22,outline='#00a8e1',width=3); d.rounded_rectangle([36,24,81,52],radius=5,outline='#00a8e1',width=3); d.line([(50,52),(50,58),(67,58),(67,52)],fill='#00a8e1',width=3); d.line([(42,58),(75,58)],fill='#00a8e1',width=3); d.text((34,68),'SAMSUNG',fill='#ffffff'); d.text((43,86),'iptvL',fill='#38bdf8'); img.save('icon.png')"
-
+          python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(117,117),'#002673'); d=ImageDraw.Draw(img); d.rounded_rectangle([3,3,114,114],radius=24,outline='#ffd000',width=3); d.text((28,46),'sky',fill='#ffffff'); d.rounded_rectangle([62,40,92,70],radius=8,fill='#00a8ff',outline='#ffd000',width=2); d.text((71,48),'Q',fill='#ffd000'); img.save('icon.png')"
           zip -r iptvL.wgt config.xml index.html icon.png
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: iptvL v2.0.${{ github.run_number }}
+          tag_name: v9.0.${{ github.run_number }}
+          name: Sky Q v9.0.${{ github.run_number }}
           files: iptvL.wgt
+
 
