@@ -248,7 +248,7 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
   </div>
 </div>
 <script>
-window.onerror=function(m,u,l){document.getElementById('user-badge').textContent='Err R'+l+': '+m;};
+window.onerror=function(m,u,l){var b=document.getElementById('user-badge');if(b)b.textContent='Err R'+l+': '+m;};
 const TH=[
   {id:'skyq',n:'Sky Q',c:'',l:'<span>sky</span><span style="background:#0066cc;border:2px solid #ffd000;color:#ffd000;padding:1px 10px;border-radius:8px;font-size:28px">Q</span>'},
   {id:'glass',n:'Sky Glass',c:'t-glass',l:'<span>sky</span><span style="color:#38bdf8;font-weight:300">glass</span>'},
@@ -261,10 +261,10 @@ const FN=[{n:'Piccolo',v:0.88},{n:'Normale',v:1},{n:'Grande',v:1.12},{n:'Extra',
 const ST=['Auto','ts','m3u8'];
 const S={
   tab:'home',prev:'live',z:'nav',f:0,
-  cfg:JSON.parse(localStorage.getItem('sq13_cfg')||'{"th":0,"lay":0,"st":0,"fn":1}'),
-  cr:JSON.parse(localStorage.getItem('sq13_creds')||'null'),
-  fav:JSON.parse(localStorage.getItem('sq13_favs')||'[]'),
-  rec:JSON.parse(localStorage.getItem('sq13_rec')||'[]'),
+  cfg:JSON.parse(localStorage.getItem('sq15_cfg')||'{"th":0,"lay":0,"st":0,"fn":1}'),
+  cr:JSON.parse(localStorage.getItem('sq15_creds')||'null'),
+  fav:JSON.parse(localStorage.getItem('sq15_favs')||'[]'),
+  rec:JSON.parse(localStorage.getItem('sq15_rec')||'[]'),
   lc:new Array(),ll:new Array(),sc_c:new Array(),sl:new Array(),
   vc:new Array(),vl:new Array(),erc:new Array(),erl:new Array(),
   cc:new Array(),cl:new Array(),ep:new Array(),ca:new Array(),ai:new Array(),
@@ -280,7 +280,7 @@ function applyCfg(ti){
   document.getElementById('v-layout').textContent=S.cfg.lay===0?'Moderno':'Classico';
   document.getElementById('v-stream').textContent=ST[S.cfg.st].toUpperCase();
   document.getElementById('v-font').textContent=FN[S.cfg.fn].n;
-  localStorage.setItem('sq13_cfg',JSON.stringify(S.cfg));
+  localStorage.setItem('sq15_cfg',JSON.stringify(S.cfg));
 }
 
 function setRect(){
@@ -342,7 +342,7 @@ function playIt(it){
   if(S.cfg.st===1)u=u.replace(/\.m3u8$/i,'.ts');
   else if(S.cfg.st===2)u=u.replace(/\.ts$/i,'.m3u8');
   S.url=u;S.ps=false;
-  if(!S.rec.some(function(x){return x.name===it.name;})){S.rec.unshift(it);if(S.rec.length>24)S.rec.pop();localStorage.setItem('sq13_rec',JSON.stringify(S.rec));}
+  if(!S.rec.some(function(x){return x.name===it.name;})){S.rec.unshift(it);if(S.rec.length>24)S.rec.pop();localStorage.setItem('sq15_rec',JSON.stringify(S.rec));}
   const fl=(S.tab!=='live'&&S.tab!=='sport');
   if(fl)S.prev=S.tab;
   document.getElementById('detail-view').style.display='none';
@@ -383,7 +383,7 @@ async function conn(srv,u,p){
     const sm={};(r[4]||new Array()).forEach(function(c){sm[String(c.category_id)]=c.category_name;});
     S.erc=[{category_id:'all',category_name:'Tutte le serie'}].concat(r[4]||new Array());
     S.erl=(r[5]||new Array()).map(function(s){return{name:s.name,cat:String(s.category_id),cn:sm[String(s.category_id)]||'',img:s.cover||'',serid:s.series_id,ad:Number(s.last_modified||0),isS:true};}).sort(function(x,y){return y.ad-x.ad;});
-    S.cr={srv:srv,u:u,p:p};localStorage.setItem('sq13_creds',JSON.stringify(S.cr));
+    S.cr={srv:srv,u:u,p:p};localStorage.setItem('sq15_creds',JSON.stringify(S.cr));
     document.getElementById('cnt-live').textContent=S.ll.length+' canali';
     document.getElementById('cnt-vod').textContent=S.vl.length+' film';
     document.getElementById('cnt-ser').textContent=S.erl.length+' serie';
@@ -410,7 +410,7 @@ function openBrand(bk){
     netflix:{th:2,t:'<span style="color:#e50914">NETFLIX</span> • Film & Serie'},
     prime:{th:3,t:'<span>prime</span><span style="color:#00a8e1">video</span>'},
     disney:{th:5,t:'<span>Disney</span><span style="color:#00a8e1">+</span>'},
-    paramount:{th:4,t:'<span>⛰️ Paramount+</span>'},
+    paramount:{th:4,t:'<span>Paramount+</span>'},
     recent:{th:S.cfg.th,t:'★ Smart Picks • Aggiunti di recente'}
   };
   const nf=mp[bk]||mp.recent;S.br=bk;applyCfg(nf.th);
@@ -450,8 +450,8 @@ function goTab(tb,kp){
 }
 
 function rSub(){
-  const hb=[{id:'all',t:'Tutti'},{id:'recent',t:'🆕 Aggiunti di recente'},{id:'watched',t:'🕒 Visti di recente'},{id:'netflix',t:'🔴 Netflix'},{id:'disney',t:'🔵 Disney+'},{id:'prime',t:'💠 Prime'},{id:'paramount',t:'⛰️ Paramount+'}];
-  if(S.tab==='series')hb.splice(2,0,{id:'newep',t:'✨ Nuovi Episodi'});
+  const hb=[{id:'all',t:'Tutti'},{id:'recent',t:'Aggiunti di recente'},{id:'watched',t:'Visti di recente'},{id:'netflix',t:'Netflix'},{id:'disney',t:'Disney+'},{id:'prime',t:'Prime Video'},{id:'paramount',t:'Paramount+'}];
+  if(S.tab==='series')hb.splice(2,0,{id:'newep',t:'Nuovi Episodi'});
   document.getElementById('sub-row').innerHTML=hb.map(function(h){return'<div class="hub '+(S.hub===h.id?'selected':'')+'" data-h="'+h.id+'">'+h.t+'</div>';}).join('');
 }
 
@@ -512,7 +512,7 @@ function openAct(an){
 function upd(){
   document.querySelectorAll('.focused').forEach(function(e){e.classList.remove('focused');});
   if(document.body.classList.contains('fs')){const b=document.querySelectorAll('#osd .pb');if(b[S.f])b[S.f].classList.add('focused');return;}
-  if(S.z==='settings'){const it=document.querySelectorAll('#settings-view .s-opt,#settings-view .in-f,#settings-view .btn-x');if(it[S.f]){it[S.f].classList.add('focused');if(it[S.f].tagName==='INPUT')it[S.f].focus();}}
+  if(S.z==='settings'){const it=document.querySelectorAll('#settings-view .s-opt,#settings-view .in-f,#settings-view .btn-x');if(it[S.f]){it[S.f].classList.add('focused');if(it[S.f].tagName==='INPUT')it[S.f].focus();else if(document.activeElement)document.activeElement.blur();}}
   else if(S.z==='nav'){const n=document.querySelectorAll('.nav-item');if(n[S.f])n[S.f].classList.add('focused');}
   else if(S.z==='home'){const h=document.querySelectorAll('#home-view .btn-x,#hubs-bar .hub-box,#sh-home .card');if(h[S.f])h[S.f].classList.add('focused');}
   else if(S.z==='hub'){const h=document.querySelectorAll('#sub-row .hub');if(h[S.f])h[S.f].classList.add('focused');}
@@ -532,7 +532,7 @@ document.addEventListener('keydown',function(e){
   if(e.keyCode===412)pAct('rw');
   if(e.keyCode===417)pAct('ff');
   if(e.keyCode===10009||e.key==='Escape'||e.key==='Backspace'){
-    if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+    if(document.activeElement&&document.activeElement.tagName==='INPUT'){document.activeElement.blur();return;}
     e.preventDefault();
     if(document.body.classList.contains('fs')){exitFS();return;}
     if(S.z==='actor'){document.getElementById('actor-view').style.display='none';S.z='detail';S.f=0;upd();return;}
@@ -541,8 +541,7 @@ document.addEventListener('keydown',function(e){
     if(S.z!=='nav'){S.z='nav';S.f=0;upd();return;}
   }
   if(document.body.classList.contains('fs')){showOSD();if(e.key==='ArrowRight')S.f=(S.f+1)%4;if(e.key==='ArrowLeft')S.f=(S.f+3)%4;if(e.key==='Enter')pAct(document.querySelectorAll('#osd .pb')[S.f].dataset.act);upd();return;}
-  if(S.z==='settings'){const it=document.querySelectorAll('#settings-view .s-opt,#settings-view .in-f,#settings-view .btn-x');if(it[S.f]){it[S.f].classList.add('focused');if(it[S.f].tagName==='INPUT')it[S.f].focus();else if(document.activeElement)document.activeElement.blur();}}
-
+  if(S.z==='settings'){
     const it=document.querySelectorAll('#settings-view .s-opt,#settings-view .in-f,#settings-view .btn-x');
     if(e.key==='ArrowDown')S.f=(S.f+1)%it.length;if(e.key==='ArrowUp')S.f=(S.f-1+it.length)%it.length;
     if(e.key==='Enter'){const el=it[S.f];if(el.dataset.s==='theme'){S.cfg.th=(S.cfg.th+1)%TH.length;applyCfg();}else if(el.dataset.s==='layout'){S.cfg.lay=(S.cfg.lay+1)%2;applyCfg();}else if(el.dataset.s==='stream'){S.cfg.st=(S.cfg.st+1)%ST.length;applyCfg();}else if(el.dataset.s==='font'){S.cfg.fn=(S.cfg.fn+1)%FN.length;applyCfg();}else el.click();}
@@ -551,7 +550,7 @@ document.addEventListener('keydown',function(e){
   if(S.z==='detail'){
     const b=document.querySelectorAll('#det-btns .btn-x,#cast-row .cast-c,#ep-box .ep-b');
     if(e.key==='ArrowRight')S.f=(S.f+1)%b.length;if(e.key==='ArrowLeft')S.f=(S.f-1+b.length)%b.length;if(e.key==='ArrowDown')S.f=Math.min(b.length-1,S.f+3);if(e.key==='ArrowUp')S.f=Math.max(0,S.f-3);
-    if(e.key==='Enter'){if(S.f===0){if(S.det.url)playIt(S.det);else if(S.ep[0])playIt(S.ep[0]);}else if(S.f===1){if(!S.fav.some(function(x){return x.name===S.det.name;})){S.fav.push(S.det);localStorage.setItem('sq13_favs',JSON.stringify(S.fav));}}else if(S.f===2){document.getElementById('detail-view').style.display='none';S.z='ch';}else if(S.f<3+S.ca.length)openAct(S.ca[S.f-3]);else{const ep=S.ep[S.f-3-S.ca.length];if(ep)playIt(ep);}}
+    if(e.key==='Enter'){if(S.f===0){if(S.det.url)playIt(S.det);else if(S.ep[0])playIt(S.ep[0]);}else if(S.f===1){if(!S.fav.some(function(x){return x.name===S.det.name;})){S.fav.push(S.det);localStorage.setItem('sq15_favs',JSON.stringify(S.fav));}}else if(S.f===2){document.getElementById('detail-view').style.display='none';S.z='ch';}else if(S.f<3+S.ca.length)openAct(S.ca[S.f-3]);else{const ep=S.ep[S.f-3-S.ca.length];if(ep)playIt(ep);}}
     upd();return;
   }
   if(S.z==='actor'){
@@ -590,7 +589,7 @@ document.addEventListener('keydown',function(e){
     if(S.z==='nav')goTab(document.querySelectorAll('.nav-item')[S.f].dataset.tab);
     else if(S.z==='home'){if(S.f===0&&S.vl[0])playIt(S.vl[0]);else if(S.f===1&&S.vl[0])openDet(S.vl[0]);else if(S.f>=2&&S.f<=6){const hb=document.querySelectorAll('#hubs-bar .hub-box')[S.f-2];if(hb)openBrand(hb.dataset.hub);}else if(S.f>=7){const mx=S.vl.slice(0,4).concat(S.erl.slice(0,4));openDet(mx[S.f-7]);}}
     else if(S.z==='hub'){const h=document.querySelectorAll('#sub-row .hub')[S.f];S.hub=h.dataset.h;S.sc=0;S.sch=0;rSub();fGrid();rGrid();}
-    else if(S.z==='pbar')pAct(document.querySelectorAll('#live-info .pb')[S.f].dataset.act);
+    else if(S.z==='pbar')pAct(document.querySelectorAll('#live-info .pb').item(S.f).dataset.act);
     else if(S.z==='ch'){const it=S.cl.at(S.sch);if(it){if(S.tab==='live'||S.tab==='sport'){if(S.url===it.url)pAct('fs');else playIt(it);}else openDet(it);}}
   }
   upd();
@@ -606,13 +605,3 @@ window.onload=function(){
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
