@@ -4,276 +4,161 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
 <title>iptvL</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-  body { background: radial-gradient(circle at 75% 20%, #1a243d 0%, #090d16 65%, #05070c 100%); color: #f8fafc; font-family: 'Segoe UI', Roboto, sans-serif; width: 1920px; height: 1080px; overflow: hidden; display: flex; }
-  #sidebar { width: 130px; background: rgba(9, 13, 22, 0.92); border-right: 1px solid rgba(0, 168, 225, 0.2); display: flex; flex-direction: column; align-items: center; padding: 34px 0; gap: 26px; z-index: 10; }
-  .brand { font-size: 30px; font-weight: 900; letter-spacing: 1px; color: #fff; text-shadow: 0 0 18px rgba(0, 168, 225, 0.85); margin-bottom: 14px; }
-  .brand span { color: #00a8e1; }
-  .nav-btn { width: 90px; height: 84px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #7b8ba8; font-size: 14px; font-weight: 600; border: 3px solid transparent; cursor: pointer; transition: 0.15s; }
-  .nav-btn.active { background: rgba(0, 168, 225, 0.16); color: #00a8e1; }
-  .nav-btn.focused { border-color: #00a8e1; background: #131c31; color: #fff; transform: scale(1.06); box-shadow: 0 0 20px rgba(0, 168, 225, 0.35); }
-  #main { flex: 1; display: flex; height: 100%; }
-  #categories { width: 320px; background: rgba(11, 16, 28, 0.75); border-right: 1px solid rgba(255, 255, 255, 0.06); padding: 28px 16px; }
-  #channels { width: 470px; background: rgba(14, 20, 36, 0.85); border-right: 1px solid rgba(255, 255, 255, 0.06); padding: 28px 16px; }
-  .panel-title { font-size: 18px; font-weight: 800; color: #00a8e1; margin-bottom: 20px; padding-left: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
-  .list-item { padding: 16px 20px; border-radius: 14px; margin-bottom: 10px; font-size: 22px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 3px solid transparent; cursor: pointer; background: rgba(255,255,255,0.02); }
-  .list-item.selected { background: rgba(0, 168, 225, 0.18); color: #38bdf8; font-weight: 700; }
-  .list-item.focused { border-color: #00a8e1; background: linear-gradient(90deg, #006699, #00a8e1); color: #fff; font-weight: 700; box-shadow: 0 6px 20px rgba(0, 168, 225, 0.3); }
-  #preview-pane { flex: 1; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
-  #video-box { width: 100%; height: 590px; background: #000; border-radius: 22px; overflow: hidden; border: 2px solid rgba(0, 168, 225, 0.3); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); }
-  #video-box.fullscreen { position: fixed; top: 0; left: 0; width: 1920px; height: 1080px; z-index: 999; border-radius: 0; border: none; }
-  video { width: 100%; height: 100%; object-fit: contain; }
-  #now-playing { background: rgba(15, 22, 38, 0.9); border: 1px solid rgba(0, 168, 225, 0.25); border-radius: 20px; padding: 26px 32px; }
-  #np-title { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-  #np-sub { font-size: 20px; color: #38bdf8; }
-  #setup-screen { position: fixed; inset: 0; background: radial-gradient(circle at center, #16213e 0%, #090d16 100%); z-index: 500; display: flex; align-items: center; justify-content: center; }
-  .setup-card { width: 880px; background: #0f1626; border: 2px solid rgba(0, 168, 225, 0.35); border-radius: 26px; padding: 48px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
-  .setup-card h1 { font-size: 40px; color: #fff; margin-bottom: 8px; }
-  .setup-card h1 span { color: #00a8e1; }
-  .setup-card p { font-size: 20px; color: #94a3b8; margin-bottom: 26px; }
-  .field { width: 100%; background: #070a12; border: 3px solid #1e293b; border-radius: 14px; padding: 18px 22px; font-size: 22px; color: #fff; margin-bottom: 16px; outline: none; }
-  .field.focused { border-color: #00a8e1; background: #0d1526; }
-  .btn { background: linear-gradient(90deg, #0077b6, #00a8e1); color: #fff; border: 3px solid transparent; padding: 18px 30px; border-radius: 14px; font-size: 22px; font-weight: 700; cursor: pointer; margin-right: 14px; }
-  .btn.sec { background: #1e293b; }
-  .btn.focused { border-color: #fff; transform: scale(1.03); }
-  #status-msg { margin-top: 18px; font-size: 21px; color: #38bdf8; }
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body{background:radial-gradient(circle at 75% 20%,#1a243d 0%,#090d16 65%,#05070c 100%);color:#f8fafc;font-family:sans-serif;width:1920px;height:1080px;overflow:hidden;display:flex}
+#sidebar{width:130px;background:rgba(9,13,22,.92);border-right:1px solid rgba(0,168,225,.2);display:flex;flex-direction:column;align-items:center;padding:34px 0;gap:26px}
+.brand{font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 18px rgba(0,168,225,.85);margin-bottom:14px}.brand span{color:#00a8e1}
+.nav-btn{width:90px;height:84px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7b8ba8;font-size:14px;font-weight:600;border:3px solid transparent;cursor:pointer}
+.nav-btn.active{background:rgba(0,168,225,.16);color:#00a8e1}.nav-btn.focused{border-color:#00a8e1;background:#131c31;color:#fff}
+#main{flex:1;display:flex;height:100%}
+#categories{width:320px;background:rgba(11,16,28,.75);border-right:1px solid rgba(255,255,255,.06);padding:28px 16px}
+#channels{width:470px;background:rgba(14,20,36,.85);border-right:1px solid rgba(255,255,255,.06);padding:28px 16px}
+.panel-title{font-size:18px;font-weight:800;color:#00a8e1;margin-bottom:20px;padding-left:14px;text-transform:uppercase}
+.list-item{padding:16px 20px;border-radius:14px;margin-bottom:10px;font-size:22px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:3px solid transparent;cursor:pointer}
+.list-item.selected{background:rgba(0,168,225,.18);color:#38bdf8;font-weight:700}
+.list-item.focused{border-color:#00a8e1;background:linear-gradient(90deg,#006699,#00a8e1);color:#fff;font-weight:700}
+#preview-pane{flex:1;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+#video-box{width:100%;height:590px;background:#000;border-radius:22px;overflow:hidden;border:2px solid rgba(0,168,225,.3)}
+#video-box.fullscreen{position:fixed;top:0;left:0;width:1920px;height:1080px;z-index:999;border-radius:0;border:none}
+video{width:100%;height:100%;object-fit:contain}
+#now-playing{background:rgba(15,22,38,.9);border:1px solid rgba(0,168,225,.25);border-radius:20px;padding:26px 32px}
+#np-title{font-size:32px;font-weight:800;color:#fff;margin-bottom:8px}#np-sub{font-size:20px;color:#38bdf8}
+#setup-screen{position:fixed;inset:0;background:radial-gradient(circle at center,#16213e 0%,#090d16 100%);z-index:500;display:flex;align-items:center;justify-content:center}
+.setup-card{width:880px;background:#0f1626;border:2px solid rgba(0,168,225,.35);border-radius:26px;padding:48px}
+.setup-card h1{font-size:40px;color:#fff;margin-bottom:8px}.setup-card h1 span{color:#00a8e1}
+.setup-card p{font-size:20px;color:#94a3b8;margin-bottom:26px}
+.field{width:100%;background:#070a12;border:3px solid #1e293b;border-radius:14px;padding:18px 22px;font-size:22px;color:#fff;margin-bottom:16px;outline:none}
+.field.focused{border-color:#00a8e1;background:#0d1526}
+.btn{background:linear-gradient(90deg,#0077b6,#00a8e1);color:#fff;border:3px solid transparent;padding:18px 30px;border-radius:14px;font-size:22px;font-weight:700;cursor:pointer;margin-right:14px}
+.btn.sec{background:#1e293b}.btn.focused{border-color:#fff}
+#status-msg{margin-top:18px;font-size:21px;color:#38bdf8}
 </style>
 </head>
 <body>
-<div id="setup-screen">
-  <div class="setup-card">
-    <h1>iptv<span>L</span> — Impostazioni</h1>
-    <p>Inserisci URL Xtream (es. http://server:8080), User e Password — oppure entra con i canali demo.</p>
-    <input id="inp-server" class="field" placeholder="URL Server (es. http://dominio.com:8080) o link M3U">
-    <input id="inp-user" class="field" placeholder="Username (lascia vuoto se usi M3U)">
-    <input id="inp-pass" class="field" type="password" placeholder="Password (lascia vuoto se usi M3U)">
-    <div>
-      <button id="btn-load" class="btn">Carica Playlist</button>
-      <button id="btn-demo" class="btn sec">Entra con Canali Demo</button>
-    </div>
-    <div id="status-msg"></div>
-  </div>
-</div>
+<div id="setup-screen"><div class="setup-card">
+<h1>iptv<span>L</span> — Impostazioni</h1>
+<p>Inserisci link M3U completo nella prima riga (oppure Server, User e Pass Xtream).</p>
+<input id="inp-server" class="field" placeholder="Link M3U completo oppure URL Server Xtream">
+<input id="inp-user" class="field" placeholder="Username (opzionale se usi M3U)">
+<input id="inp-pass" class="field" type="password" placeholder="Password (opzionale se usi M3U)">
+<div><button id="btn-load" class="btn">Carica Playlist</button><button id="btn-demo" class="btn sec">Canali Demo</button></div>
+<div id="status-msg"></div>
+</div></div>
 <div id="sidebar">
-  <div class="brand">iptv<span>L</span></div>
-  <div class="nav-btn active" data-tab="live">📺<span>Live</span></div>
-  <div class="nav-btn" data-tab="vod">🎬<span>Film</span></div>
-  <div class="nav-btn" data-tab="series">🎞️<span>Serie</span></div>
-  <div class="nav-btn" data-tab="fav">⭐<span>Pref.</span></div>
-  <div class="nav-btn" data-tab="settings">⚙️<span>Impost.</span></div>
+<div class="brand">iptv<span>L</span></div>
+<div class="nav-btn active" data-tab="live">📺<span>Live</span></div>
+<div class="nav-btn" data-tab="vod">🎬<span>Film</span></div>
+<div class="nav-btn" data-tab="series">🎞️<span>Serie</span></div>
+<div class="nav-btn" data-tab="fav">⭐<span>Pref.</span></div>
+<div class="nav-btn" data-tab="settings">⚙️<span>Impost.</span></div>
 </div>
 <div id="main">
-  <div id="categories"><div class="panel-title">Categorie</div><div id="cat-list"></div></div>
-  <div id="channels"><div class="panel-title">Canali</div><div id="ch-list"></div></div>
-  <div id="preview-pane">
-    <div id="video-box"><video id="player" autoplay controls></video></div>
-    <div id="now-playing">
-      <div id="np-title">Benvenuto su iptvL</div>
-      <div id="np-sub">Frecce per scorrere la lista • OK per avviare • Doppio OK per schermo intero</div>
-    </div>
-  </div>
+<div id="categories"><div class="panel-title">Categorie</div><div id="cat-list"></div></div>
+<div id="channels"><div class="panel-title">Canali</div><div id="ch-list"></div></div>
+<div id="preview-pane">
+<div id="video-box"><video id="player" autoplay controls></video></div>
+<div id="now-playing"><div id="np-title">Benvenuto su iptvL</div><div id="np-sub">Frecce per scorrere • OK per avviare • Doppio OK per schermo intero</div></div>
+</div>
 </div>
 <script>
-const state = {
-  tab: 'live', zone: 'setup', focusIdx: 0,
-  creds: JSON.parse(localStorage.getItem('iptvl_creds') || 'null'),
-  favs: JSON.parse(localStorage.getItem('iptvl_favs') || '[]'),
-  categories: [], channels: [], filteredChannels: [],
-  selCat: 0, selCh: 0, currentUrl: ''
-};
-const video = document.getElementById('player');
-
-function playStream(url, title) {
-  state.currentUrl = url;
-  document.getElementById('np-title').textContent = title;
-  video.src = url;
-  video.play().catch(function(){});
+const S={tab:'live',zone:'setup',f:0,creds:JSON.parse(localStorage.getItem('iptvl_c')||'null'),favs:JSON.parse(localStorage.getItem('iptvl_f')||'[]'),all:new Array(),cats:new Array(),filt:new Array(),sc:0,sch:0,cur:'',m3u:false};
+const V=document.getElementById('player');let H=null;
+function play(u,t){
+S.cur=u;document.getElementById('np-title').textContent=t;document.getElementById('np-sub').textContent='Avvio flusso...';
+let pu=u.endsWith('.ts')?u.replace(/\.ts$/,'.m3u8'):u;
+if(H){H.destroy();H=null;}
+const vod=/\.(mp4|mkv|avi|mov)(\?|$)/i.test(pu);
+if(!vod&&typeof Hls!=='undefined'&&Hls.isSupported()){
+H=new Hls({enableWorker:false});H.loadSource(pu);H.attachMedia(V);
+H.on(Hls.Events.MANIFEST_PARSED,function(){V.play().catch(function(){});document.getElementById('np-sub').textContent='In riproduzione • OK per schermo intero';});
+H.on(Hls.Events.ERROR,function(e,d){if(d.fatal){V.src=u;V.play().catch(function(){});}});
+}else{V.src=u;V.play().then(function(){document.getElementById('np-sub').textContent='In riproduzione • OK per schermo intero';}).catch(function(){});}
 }
-
-async function loadXtream(server, user, pass) {
-  const msg = document.getElementById('status-msg');
-  msg.textContent = 'Connessione in corso...';
-  try {
-    server = server.replace(/\/$/, '');
-        if (!user || server.includes('get.php') || server.includes('.m3u')) {
-
-      const res = await fetch(server);
-      const txt = await res.text();
-      parseM3U(txt);
-      localStorage.setItem('iptvl_creds', JSON.stringify({server: server, user: '', pass: ''}));
-      openApp();
-      return;
-    }
-    const action = state.tab === 'vod' ? 'get_vod_categories' : state.tab === 'series' ? 'get_series_categories' : 'get_live_categories';
-    const sAction = state.tab === 'vod' ? 'get_vod_streams' : state.tab === 'series' ? 'get_series' : 'get_live_streams';
-    const [cats, streams] = await Promise.all([
-      fetch(server + '/player_api.php?username=' + user + '&password=' + pass + '&action=' + action).then(function(r){ return r.json(); }),
-      fetch(server + '/player_api.php?username=' + user + '&password=' + pass + '&action=' + sAction).then(function(r){ return r.json(); })
-    ]);
-    state.categories = [{category_id: 'all', category_name: 'Tutti i canali'}].concat(cats);
-    state.channels = streams.map(function(s) {
-      return {
-        name: s.name, cat: s.category_id,
-        url: state.tab === 'vod' ? (server + '/movie/' + user + '/' + pass + '/' + s.stream_id + '.' + (s.container_extension || 'mp4')) : (server + '/live/' + user + '/' + pass + '/' + s.stream_id + '.m3u8')
-      };
-    });
-    localStorage.setItem('iptvl_creds', JSON.stringify({server: server, user: user, pass: pass}));
-    openApp();
-  } catch (e) {
-    msg.textContent = 'Errore: inserisci solo http://server:porta (senza get.php) oppure premi Entra con Canali Demo.';
-  }
+async function load(srv,u,p){
+const m=document.getElementById('status-msg');m.textContent='Caricamento lista...';
+try{
+srv=srv.replace(/\/$/,'');
+if(!u||srv.includes('get.php')||srv.includes('.m3u')){
+const r=await fetch(srv);const txt=await r.text();S.m3u=true;parseM3U(txt);
+localStorage.setItem('iptvl_c',JSON.stringify({srv:srv,u:'',p:''}));openApp();return;
 }
-
-function parseM3U(text) {
-  const lines = text.split('\n');
-  const cats = new Set(['Tutti i canali']);
-  const list = [];
-  let cur = null;
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i].trim();
-    if (l.startsWith('#EXTINF:')) {
-      const m = l.match(/group-title="([^"]*)"/);
-      const g = m ? m[1] : 'Generale';
-      const n = l.split(',').pop() || 'Canale';
-      cats.add(g);
-      cur = { name: n, cat: g };
-    } else if (l.startsWith('http') && cur) {
-      cur.url = l;
-      list.push(cur);
-      cur = null;
-    }
-  }
-  state.categories = Array.from(cats).map(function(c){ return {category_id: c, category_name: c}; });
-  state.channels = list;
+S.m3u=false;
+const a=S.tab==='vod'?'get_vod_categories':S.tab==='series'?'get_series_categories':'get_live_categories';
+const sa=S.tab==='vod'?'get_vod_streams':S.tab==='series'?'get_series':'get_live_streams';
+const res=await Promise.all([fetch(srv+'/player_api.php?username='+u+'&password='+p+'&action='+a).then(function(r){return r.json();}),fetch(srv+'/player_api.php?username='+u+'&password='+p+'&action='+sa).then(function(r){return r.json();})]);
+S.cats=[{category_id:'all',category_name:'Tutti'}].concat(res[0]);
+S.all=res[1].map(function(s){return{name:s.name,cat:s.category_id,type:S.tab,url:S.tab==='vod'?(srv+'/movie/'+u+'/'+p+'/'+s.stream_id+'.'+(s.container_extension||'mp4')):(srv+'/live/'+u+'/'+p+'/'+s.stream_id+'.m3u8')};});
+localStorage.setItem('iptvl_c',JSON.stringify({srv:srv,u:u,p:p}));openApp();
+}catch(e){m.textContent='Errore di connessione.';}
 }
-
-function openApp() {
-  document.getElementById('setup-screen').style.display = 'none';
-  state.zone = 'cat'; state.selCat = 0; state.selCh = 0;
-  renderCats(); filterCh(); updateFocus();
+function parseM3U(t){
+const ls=t.split('\n');const out=new Array();let c=null;
+for(let i=0;i<ls.length;i++){
+const l=ls[i].trim();
+if(l.startsWith('#EXTINF:')){const gm=l.match(/group-title="([^"]*)"/);c={name:l.split(',').pop()||'Canale',cat:gm?gm[1]:'Generale'};}
+else if(l.startsWith('http')&&c){
+c.url=l;const lw=(c.cat+' '+c.url).toLowerCase();
+if(lw.includes('/series/')||lw.includes('serie')||lw.includes('season')||/s\d{2}e\d{2}/i.test(c.name))c.type='series';
+else if(lw.includes('/movie/')||lw.includes('film')||lw.includes('vod')||/\.(mp4|mkv|avi)$/i.test(c.url))c.type='vod';
+else c.type='live';
+out.push(c);c=null;
 }
-
-function renderCats() {
-  const start = Math.max(0, state.selCat - 5);
-  document.getElementById('cat-list').innerHTML = state.categories.slice(start, start + 12).map(function(c, idx) {
-    const real = start + idx;
-    return '<div class="list-item ' + (real === state.selCat ? 'selected' : '') + '" onclick="selectCat(' + real + ')">' + c.category_name + '</div>';
-  }).join('');
 }
-
-function selectCat(i) { state.selCat = i; state.selCh = 0; renderCats(); filterCh(); updateFocus(); }
-
-function filterCh() {
-  if (state.tab === 'fav') { state.filteredChannels = state.favs; }
-  else {
-    const cat = state.categories[state.selCat];
-    const cid = cat ? cat.category_id : 'all';
-    state.filteredChannels = (!cid || cid === 'all' || cid === 'Tutti i canali') ? state.channels : state.channels.filter(function(c){ return c.cat == cid; });
-  }
-  renderCh();
+S.all=out;buildCats();
 }
-
-function renderCh() {
-  const start = Math.max(0, state.selCh - 5);
-  document.getElementById('ch-list').innerHTML = state.filteredChannels.slice(start, start + 12).map(function(c, idx) {
-    const real = start + idx;
-    return '<div class="list-item ' + (real === state.selCh ? 'selected' : '') + '" onclick="selectCh(' + real + ')">' + (real + 1) + '. ' + c.name + '</div>';
-  }).join('');
+function buildCats(){
+if(S.tab==='fav'){S.cats=[{category_id:'all',category_name:'Preferiti'}];return;}
+let it=S.m3u?S.all.filter(function(x){return x.type===S.tab;}):S.all;
+if(it.length===0)it=S.all;
+const set=new Set(['Tutti']);it.forEach(function(x){set.add(x.cat);});
+S.cats=Array.from(set).map(function(x){return{category_id:x,category_name:x};});
 }
-
-function selectCh(i) {
-  state.selCh = i; renderCh(); updateFocus();
-  const ch = state.filteredChannels[i];
-  if (ch) playStream(ch.url, ch.name);
+function openApp(){document.getElementById('setup-screen').style.display='none';S.zone='cat';S.sc=0;S.sch=0;renderCats();filterCh();upd();}
+function renderCats(){
+const st=Math.max(0,S.sc-5);
+document.getElementById('cat-list').innerHTML=S.cats.slice(st,st+12).map(function(c,i){const r=st+i;return'<div class="list-item '+(r===S.sc?'selected':'')+'" onclick="selCat('+r+')">'+c.category_name+'</div>';}).join('');
 }
-
-function updateFocus() {
-  document.querySelectorAll('.focused').forEach(function(e){ e.classList.remove('focused'); });
-  if (state.zone === 'setup') {
-    const items = document.querySelectorAll('#setup-screen .field, #setup-screen .btn');
-    if (items[state.focusIdx]) { items[state.focusIdx].classList.add('focused'); items[state.focusIdx].focus(); }
-  } else if (state.zone === 'nav') {
-    const navs = document.querySelectorAll('.nav-btn');
-    if (navs[state.focusIdx]) navs[state.focusIdx].classList.add('focused');
-  } else if (state.zone === 'cat') {
-    const start = Math.max(0, state.selCat - 5);
-    const cats = document.querySelectorAll('#cat-list .list-item');
-    if (cats[state.selCat - start]) cats[state.selCat - start].classList.add('focused');
-  } else if (state.zone === 'ch') {
-    const start = Math.max(0, state.selCh - 5);
-    const chs = document.querySelectorAll('#ch-list .list-item');
-    if (chs[state.selCh - start]) chs[state.selCh - start].classList.add('focused');
-  }
+function selCat(i){S.sc=i;S.sch=0;renderCats();filterCh();upd();}
+function filterCh(){
+if(S.tab==='fav')S.filt=S.favs;
+else{
+let b=S.m3u?S.all.filter(function(x){return x.type===S.tab;}):S.all;
+if(b.length===0)b=S.all;
+const c=S.cats[S.sc];const id=c?c.category_id:'all';
+S.filt=(!id||id==='all'||id==='Tutti')?b:b.filter(function(x){return x.cat==id;});
 }
-
-document.getElementById('btn-load').onclick = function() {
-  loadXtream(document.getElementById('inp-server').value.trim(), document.getElementById('inp-user').value.trim(), document.getElementById('inp-pass').value.trim());
-};
-
-document.getElementById('btn-demo').onclick = function() {
-  state.categories = [{category_id:'all', category_name:'Canali Demo'}];
-  state.channels = [
-    {name:'Big Buck Bunny HD', cat:'all', url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'},
-    {name:'Elephants Dream HD', cat:'all', url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'}
-  ];
-  openApp();
-};
-
-document.querySelectorAll('.nav-btn').forEach(function(btn) {
-  btn.onclick = function() {
-    document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
-    btn.classList.add('active');
-    state.tab = btn.dataset.tab;
-    if (state.tab === 'settings') { document.getElementById('setup-screen').style.display = 'flex'; state.zone = 'setup'; state.focusIdx = 0; }
-    else if (state.creds && state.creds.user) { loadXtream(state.creds.server, state.creds.user, state.creds.pass); }
-    else { filterCh(); }
-    updateFocus();
-  };
+renderCh();
+}
+function renderCh(){
+const st=Math.max(0,S.sch-5);
+document.getElementById('ch-list').innerHTML=S.filt.slice(st,st+12).map(function(c,i){const r=st+i;return'<div class="list-item '+(r===S.sch?'selected':'')+'" onclick="selCh('+r+')">'+(r+1)+'. '+c.name+'</div>';}).join('');
+}
+function selCh(i){S.sch=i;renderCh();upd();const c=S.filt[i];if(c)play(c.url,c.name);}
+function upd(){
+document.querySelectorAll('.focused').forEach(function(e){e.classList.remove('focused');});
+if(S.zone==='setup'){const it=document.querySelectorAll('#setup-screen .field,#setup-screen .btn');if(it[S.f]){it[S.f].classList.add('focused');it[S.f].focus();}}
+else if(S.zone==='nav'){const n=document.querySelectorAll('.nav-btn');if(n[S.f])n[S.f].classList.add('focused');}
+else if(S.zone==='cat'){const st=Math.max(0,S.sc-5);const c=document.querySelectorAll('#cat-list .list-item');if(c[S.sc-st])c[S.sc-st].classList.add('focused');}
+else if(S.zone==='ch'){const st=Math.max(0,S.sch-5);const c=document.querySelectorAll('#ch-list .list-item');if(c[S.sch-st])c[S.sch-st].classList.add('focused');}
+}
+document.getElementById('btn-load').onclick=function(){load(document.getElementById('inp-server').value.trim(),document.getElementById('inp-user').value.trim(),document.getElementById('inp-pass').value.trim());};
+document.getElementById('btn-demo').onclick=function(){S.m3u=false;S.all=[{name:'Big Buck Bunny HD',cat:'Demo',type:'live',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},{name:'Elephants Dream HD',cat:'Demo',type:'vod',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'}];S.cats=[{category_id:'all',category_name:'Tutti'}];openApp();};
+document.querySelectorAll('.nav-btn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.nav-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');S.tab=b.dataset.tab;S.sc=0;S.sch=0;if(S.tab==='settings'){document.getElementById('setup-screen').style.display='flex';S.zone='setup';S.f=0;}else if(!S.m3u&&S.creds&&S.creds.u){load(S.creds.srv,S.creds.u,S.creds.p);}else{buildCats();renderCats();filterCh();}upd();};});
+document.addEventListener('keydown',function(e){
+const vb=document.getElementById('video-box');
+if(e.keyCode===10009||e.key==='Escape'||e.key==='Backspace'){if(document.activeElement&&document.activeElement.tagName==='INPUT')return;e.preventDefault();if(vb.classList.contains('fullscreen')){vb.classList.remove('fullscreen');return;}}
+if(S.zone==='setup'){const it=document.querySelectorAll('#setup-screen .field,#setup-screen .btn');if(e.key==='ArrowDown')S.f=(S.f+1)%it.length;if(e.key==='ArrowUp')S.f=(S.f-1+it.length)%it.length;if(e.key==='Enter'&&it[S.f])it[S.f].click();upd();return;}
+if(e.key==='ArrowRight'){if(S.zone==='nav')S.zone='cat';else if(S.zone==='cat')S.zone='ch';}
+else if(e.key==='ArrowLeft'){if(S.zone==='ch')S.zone='cat';else if(S.zone==='cat'){S.zone='nav';S.f=0;}}
+else if(e.key==='ArrowDown'){if(S.zone==='nav')S.f=(S.f+1)%5;if(S.zone==='cat')selCat(Math.min(S.cats.length-1,S.sc+1));if(S.zone==='ch'){S.sch=Math.min(S.filt.length-1,S.sch+1);renderCh();}}
+else if(e.key==='ArrowUp'){if(S.zone==='nav')S.f=(S.f-1+5)%5;if(S.zone==='cat')selCat(Math.max(0,S.sc-1));if(S.zone==='ch'){S.sch=Math.max(0,S.sch-1);renderCh();}}
+else if(e.key==='Enter'){if(S.zone==='nav')document.querySelectorAll('.nav-btn')[S.f].click();else if(S.zone==='ch'){const c=S.filt[S.sch];if(c){if(S.cur===c.url)vb.classList.toggle('fullscreen');else play(c.url,c.name);}}}
+upd();
 });
-
-document.addEventListener('keydown', function(e) {
-  const vb = document.getElementById('video-box');
-  if (e.keyCode === 10009 || e.key === 'Escape' || e.key === 'Backspace') {
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-    e.preventDefault();
-    if (vb.classList.contains('fullscreen')) { vb.classList.remove('fullscreen'); return; }
-  }
-  if (state.zone === 'setup') {
-    const items = document.querySelectorAll('#setup-screen .field, #setup-screen .btn');
-    if (e.key === 'ArrowDown') state.focusIdx = (state.focusIdx + 1) % items.length;
-    if (e.key === 'ArrowUp') state.focusIdx = (state.focusIdx - 1 + items.length) % items.length;
-    if (e.key === 'Enter' && items[state.focusIdx]) items[state.focusIdx].click();
-    updateFocus(); return;
-  }
-  if (e.key === 'ArrowRight') {
-    if (state.zone === 'nav') state.zone = 'cat';
-    else if (state.zone === 'cat') state.zone = 'ch';
-  } else if (e.key === 'ArrowLeft') {
-    if (state.zone === 'ch') state.zone = 'cat';
-    else if (state.zone === 'cat') { state.zone = 'nav'; state.focusIdx = 0; }
-  } else if (e.key === 'ArrowDown') {
-    if (state.zone === 'nav') state.focusIdx = (state.focusIdx + 1) % 5;
-    if (state.zone === 'cat') selectCat(Math.min(state.categories.length - 1, state.selCat + 1));
-    if (state.zone === 'ch') { state.selCh = Math.min(state.filteredChannels.length - 1, state.selCh + 1); renderCh(); }
-  } else if (e.key === 'ArrowUp') {
-    if (state.zone === 'nav') state.focusIdx = (state.focusIdx - 1 + 5) % 5;
-    if (state.zone === 'cat') selectCat(Math.max(0, state.selCat - 1));
-    if (state.zone === 'ch') { state.selCh = Math.max(0, state.selCh - 1); renderCh(); }
-  } else if (e.key === 'Enter') {
-    if (state.zone === 'nav') document.querySelectorAll('.nav-btn')[state.focusIdx].click();
-    else if (state.zone === 'ch') {
-      const ch = state.filteredChannels[state.selCh];
-      if (ch) {
-        if (state.currentUrl === ch.url) vb.classList.toggle('fullscreen');
-        else playStream(ch.url, ch.name);
-      }
-    }
-  }
-  updateFocus();
-});
-
-updateFocus();
+upd();
 </script>
 </body>
 </html>
+
