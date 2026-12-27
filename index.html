@@ -6,6 +6,7 @@
 <title>Sky Q Hub</title>
 <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
 <style>
+
 :root{
   --bg:radial-gradient(circle at 75% 15%,#0055cc 0%,#002b80 55%,#001c5c 100%);
   --side:rgba(0,32,98,.96);
@@ -239,7 +240,8 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
     <div id="live-cats"></div>
     <div id="live-chs"></div>
     <div id="live-top-stage">
-      <div id="video-box"><object id="av-player" type="application/avplayer"></object></div>
+      <div id="video-box"><video id="mini-vid" playsinline autoplay style="width:100%;height:100%;object-fit:contain;display:none"></video><object id="av-player" type="application/avplayer"></object></div>
+
       <div class="tv-stand"></div>
       <div id="live-info">
         <div>
@@ -465,6 +467,22 @@ function playVideo(url, fullscreen, title) {
   document.documentElement.classList.add('is-playing');
   document.body.classList.add('is-playing');
   isPaused = false;
+  const mv = document.getElementById('mini-vid');
+  const av = document.getElementById('av-player');
+
+  if (!fullscreen && S.tab === 'live' && mv) {
+    try { webapis.avplay.stop(); webapis.avplay.close(); } catch (e) {}
+    if (av) av.style.display = 'none';
+    mv.style.display = 'block';
+    document.body.classList.remove('fs');
+    mv.src = url.replace(/\.ts(\?|$)/i, '.m3u8$1');
+    mv.play().catch(() => {});
+    return;
+  }
+
+  if (mv) { mv.pause(); mv.style.display = 'none'; }
+  if (av) av.style.display = 'block';
+
   if (fullscreen) {
     document.body.classList.add('fs');
     if (S.tab !== 'live') showNetflixOSD(title || (S.detItem && S.detItem.name) || 'Riproduzione');
@@ -477,9 +495,7 @@ function playVideo(url, fullscreen, title) {
     webapis.avplay.close();
     webapis.avplay.open(url);
     setVideoRect();
-        try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) {}
-
- 
+    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) {}
     webapis.avplay.prepareAsync(function() {
       setVideoRect();
       webapis.avplay.play();
@@ -497,6 +513,8 @@ function playVideo(url, fullscreen, title) {
     }, 1000);
   } catch (e) {}
 }
+
+
 
 function stopVideo() {
   clearInterval(timeTimer);
@@ -1053,7 +1071,8 @@ document.addEventListener('keydown', (e) => {
     else if (k === 13) {
       const ch = S.filteredLive[S.liveChIdx];
       if (!ch) return;
-      if (String(S.playingChannelId) === String(ch.id)) { document.body.classList.add('fs'); setVideoRect(); showLiveFsOsd(); }
+      if (String(S.playingChannelId) === String(ch.id)) { playVideo(ch.url, true, ch.name); }
+
       else { S.playingChannelId = ch.id; renderLiveView(); playVideo(ch.url, false, ch.name); loadEPG(ch); }
     }
     return;
