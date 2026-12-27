@@ -450,7 +450,8 @@ function setVideoRect() {
         webapis.avplay.setDisplayRect(1124, 22, 652, 363);
       }
     }
-    webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO');
+        webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX');
+
   } catch (e) {}
 }
 
@@ -474,7 +475,8 @@ function playVideo(url, fullscreen, title) {
     webapis.avplay.close();
     webapis.avplay.open(url);
     setVideoRect();
-    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO');
+        try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) {}
+
  } catch (e) {}
     webapis.avplay.prepareAsync(function() {
       setVideoRect();
