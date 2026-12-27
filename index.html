@@ -477,7 +477,7 @@ function playVideo(url, fullscreen, title) {
     setVideoRect();
         try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) {}
 
- } catch (e) {}
+ 
     webapis.avplay.prepareAsync(function() {
       setVideoRect();
       webapis.avplay.play();
