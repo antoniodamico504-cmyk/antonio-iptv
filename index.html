@@ -453,11 +453,13 @@ function playVideo(url, fullscreen, title) {
   const mv = document.getElementById('mini-vid');
   const av = document.getElementById('av-player');
 
-  if (!fullscreen && S.tab === 'live' && mv) {
+    if (S.tab === 'live' && mv) {
+ 
     try { webapis.avplay.stop(); webapis.avplay.close(); } catch (e) {}
     if (av) av.style.display = 'none';
     mv.style.display = 'block';
-    document.body.classList.remove('fs');    document.documentElement.style.background = '';
+        if (fullscreen) { document.body.classList.add('fs'); showLiveFsOsd(); } else { document.body.classList.remove('fs'); }
+
 
     mv.src = url.replace(/\.ts(\?|$)/i, '.m3u8$1');
     mv.play().catch(() => {});
@@ -937,7 +939,8 @@ document.addEventListener('keydown', (e) => {
   if (k === 10009 || k === 27) {
     if (document.activeElement && document.activeElement.tagName === 'INPUT') { document.activeElement.blur(); return; }
     e.preventDefault();
-    if (document.body.classList.contains('fs')) {
+        if (document.body.classList.contains('fs')) {
+
       if (S.tab === 'live') { document.getElementById('live-fs-osd').style.display = 'none'; const ch = S.filteredLive[S.liveChIdx]; if (ch) playVideo(ch.url, false, ch.name); }
       else { stopVideo(); }
       return;
@@ -949,7 +952,8 @@ document.addEventListener('keydown', (e) => {
   }
   if (document.body.classList.contains('fs')) {
     if (S.tab === 'live') {
-      if (k === 13) { document.getElementById('live-fs-osd').style.display = 'none'; const ch = S.filteredLive[S.liveChIdx]; if (ch) playVideo(ch.url, false, ch.name); }
+            if (k === 13) { document.getElementById('live-fs-osd').style.display = 'none'; document.body.classList.remove('fs'); }
+
       else if (k === 38 || k === 40) {
         S.liveChIdx = k === 38 ? Math.max(0, S.liveChIdx - 1) : Math.min(S.filteredLive.length - 1, S.liveChIdx + 1);
         const ch = S.filteredLive[S.liveChIdx];
@@ -1048,7 +1052,8 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (S.z === 'live_chs') {
-    const rows = document.querySelectorAll('#live-chs .ch-card-skygo');
+          if (String(S.playingChannelId) === String(ch.id)) { document.body.classList.add('fs'); showLiveFsOsd(); }
+
     if (k === 38) { S.liveChIdx = Math.max(0, S.liveChIdx - 1); updFocus(); }
     else if (k === 40) { S.liveChIdx = Math.min(rows.length - 1, S.liveChIdx + 1); updFocus(); }
     else if (k === 37) { S.z = 'live_cats'; updFocus(); }
