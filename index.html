@@ -1051,20 +1051,22 @@ document.addEventListener('keydown', (e) => {
     else if (k === 13) { S.liveChIdx = 0; renderLiveView(); }
     return;
   }
-  if (S.z === 'live_chs') {
-          if (String(S.playingChannelId) === String(ch.id)) { document.body.classList.add('fs'); showLiveFsOsd(); }
-
+    if (S.z === 'live_chs') {
+    const rows = document.querySelectorAll('#live-chs .ch-card-skygo');
     if (k === 38) { S.liveChIdx = Math.max(0, S.liveChIdx - 1); updFocus(); }
     else if (k === 40) { S.liveChIdx = Math.min(rows.length - 1, S.liveChIdx + 1); updFocus(); }
     else if (k === 37) { S.z = 'live_cats'; updFocus(); }
     else if (k === 13) {
       const ch = S.filteredLive[S.liveChIdx];
       if (!ch) return;
-      if (String(S.playingChannelId) === String(ch.id)) { playVideo(ch.url, true, ch.name); }
+      if (String(S.playingChannelId) === String(ch.id)) { document.body.classList.add('fs'); showLiveFsOsd(); }
       else { S.playingChannelId = ch.id; renderLiveView(); playVideo(ch.url, false, ch.name); loadEPG(ch); }
     }
     return;
   }
+
+    
+  
   if (S.z === 'detail') {
     const els = document.querySelectorAll('#detail-view .act-btn, #detail-view .det-nav');
     if (k === 40 || k === 39) { S.detIdx = Math.min(els.length - 1, S.detIdx + 1); updFocus(); }
