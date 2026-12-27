@@ -81,6 +81,9 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .cat-tot{font-size:13px;color:var(--sub);font-weight:700;margin-top:2px}
 #grid-right{flex:1;overflow-y:auto;padding-right:6px;scroll-behavior:smooth}
 #grid-right::-webkit-scrollbar{display:none}
+#grid-items{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+#grid-items .m-poster{height:245px;aspect-ratio:auto;border-radius:16px}
+#grid-items .m-title{font-size:16px;margin-top:8px}
 
 /* LIVE TV MODERNA + MINI-TV SAMSUNG + EPG */
 #live-view{display:none;height:1080px;padding:20px 34px 74px 26px;gap:20px}
@@ -805,10 +808,10 @@ document.addEventListener('keydown', (e) => {
 
   if (S.z === 'grid_items') {
     const cards = document.querySelectorAll('#grid-items .grid-card');
-    if (k === 37) { if (S.gridIdx % 4 === 0) S.z = 'grid_cats'; else S.gridIdx--; updFocus(); }
+    if (k === 37) { if (S.gridIdx % 6 === 0) S.z = 'grid_cats'; else S.gridIdx--; updFocus(); }
     else if (k === 39) { if (S.gridIdx < cards.length - 1) S.gridIdx++; updFocus(); }
-    else if (k === 40) { S.gridIdx = Math.min(cards.length - 1, S.gridIdx + 4); updFocus(); }
-    else if (k === 38) { S.gridIdx = Math.max(0, S.gridIdx - 4); updFocus(); }
+    else if (k === 40) { S.gridIdx = Math.min(cards.length - 1, S.gridIdx + 6); updFocus(); }
+    else if (k === 38) { S.gridIdx = Math.max(0, S.gridIdx - 6); updFocus(); }
     else if (k === 13 && cards[S.gridIdx]) {
       const item = S.filteredGrid.find(x => String(x.id) === String(cards[S.gridIdx].dataset.id));
       if (item) openDetail(item);
