@@ -441,15 +441,17 @@ function setVideoRect() {
       webapis.avplay.setDisplayRect(0, 0, 1920, 1080);
     } else {
       const box = document.getElementById('video-box');
-      if (box) {
-        const r = box.getBoundingClientRect();
+      const r = box ? box.getBoundingClientRect() : null;
+      if (r && r.width > 0) {
         webapis.avplay.setDisplayRect(Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height));
       } else {
         webapis.avplay.setDisplayRect(1080, 18, 660, 371);
       }
     }
+    webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');
   } catch (e) {}
 }
+
 
 function playVideo(url, fullscreen, title) {
   if (!url) return;
@@ -468,7 +470,8 @@ function playVideo(url, fullscreen, title) {
     webapis.avplay.close();
     webapis.avplay.open(url);
     setVideoRect();
-    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO'); } catch (e) {}
+    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');
+ } catch (e) {}
     webapis.avplay.prepareAsync(function() {
       setVideoRect();
       webapis.avplay.play();
