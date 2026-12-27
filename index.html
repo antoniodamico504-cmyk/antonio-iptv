@@ -100,8 +100,9 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 #live-top-stage{flex:1;display:flex;flex-direction:column;gap:10px;align-items:center}
 #video-box{width:660px;height:371px;background:transparent !important;border-radius:14px;border:4px solid #1e293b;outline:2px solid var(--accent);overflow:hidden;flex-shrink:0}
 #av-player{width:100%;height:100%;background:transparent !important}
-.tv-stand{width:240px;height:14px;background:linear-gradient(180deg,#94a3b8,#334155);border-radius:0 0 12px 12px;margin-top:-10px;position:relative}
-.tv-stand::before{content:'SAMSUNG';position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;letter-spacing:2px;color:#cbd5e1}
+.tv-stand{width:240px;height:18px;background:linear-gradient(180deg,#94a3b8,#334155);border-radius:0 0 12px 12px;margin-top:-10px;display:flex;align-items:center;justify-content:center}
+.tv-stand::before{content:'SAMSUNG';font-size:10px;font-weight:900;letter-spacing:2.5px;color:#f8fafc}
+
 #live-info{flex:1;width:100%;background:var(--panel);border:1px solid var(--border);border-radius:var(--rad);padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .skygo-badge{display:inline-block;background:var(--accent);color:#001440;font-size:13px;font-weight:900;padding:3px 10px;border-radius:6px;margin-bottom:6px}
 .q-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:900;padding:2px 8px;border-radius:6px;margin-left:8px}
@@ -443,15 +444,17 @@ function setVideoRect() {
     } else {
       const box = document.getElementById('video-box');
       const r = box ? box.getBoundingClientRect() : null;
-      if (r && r.width > 0) {
-        webapis.avplay.setDisplayRect(Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height));
+      if (r && r.width > 100) {
+        webapis.avplay.setDisplayRect(Math.round(r.left + 4), Math.round(r.top + 4), Math.round(r.width - 8), Math.round(r.height - 8));
       } else {
-        webapis.avplay.setDisplayRect(1080, 18, 660, 371);
+        webapis.avplay.setDisplayRect(1124, 22, 652, 363);
       }
     }
-    webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');
+    webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO');
   } catch (e) {}
 }
+
+
 
 
 function playVideo(url, fullscreen, title) {
@@ -471,7 +474,7 @@ function playVideo(url, fullscreen, title) {
     webapis.avplay.close();
     webapis.avplay.open(url);
     setVideoRect();
-    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');
+    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO');
  } catch (e) {}
     webapis.avplay.prepareAsync(function() {
       setVideoRect();
