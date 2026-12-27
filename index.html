@@ -232,7 +232,7 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
         <div class="sec-h" style="margin:0"><span class="bar"></span><span id="grid-heading">Film</span></div>
         <div class="page-pill" id="page-indicator">Pagina 1</div>
       </div>
-      <div class="grid-6" id="grid-items"></div>
+            <div class="grid-6" id="grid-items"></div>
     </div>
   </div>
 
@@ -241,7 +241,6 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
     <div id="live-chs"></div>
     <div id="live-top-stage">
       <div id="video-box"><video id="mini-vid" playsinline autoplay style="width:100%;height:100%;object-fit:contain;display:none"></video><object id="av-player" type="application/avplayer"></object></div>
-
       <div class="tv-stand"></div>
       <div id="live-info">
         <div>
@@ -267,66 +266,13 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
   </div>
 </div>
 
-<div id="detail-view">
-  <div class="nf-hero">
-    <img class="nf-hero-bg" id="det-bg" src="" alt="">
-    <div class="nf-hero-left">
-      <div style="display:flex;gap:18px;align-items:flex-end">
-        <img class="nf-poster-mini" id="det-poster" src="" alt="">
-        <div>
-          <div id="det-title">Titolo</div>
-          <div class="nf-meta-row" style="margin-top:8px">
-            <span class="nf-match" id="det-rating">★ 8.5</span>
-            <span class="nf-badge">4K UHD</span>
-            <span class="nf-badge">ITA</span>
-          </div>
-        </div>
-      </div>
-      <div id="det-plot">Pronto per la riproduzione.</div>
-      <div class="det-actions">
-        <div class="act-btn primary" data-act="play">▶ Riproduci</div>
-        <div class="act-btn" data-act="fav">+ La mia lista</div>
-        <div class="act-btn" data-act="close">⬅ Indietro</div>
-      </div>
-    </div>
-    <div class="nf-hero-right" id="det-trailer"></div>
-  </div>
-  <div class="nf-body">
-    <div class="seasons-bar" id="det-seasons"></div>
-    <div class="ep-list-nf" id="det-episodes"></div>
-    <div class="sec-h"><span class="bar"></span><span>Cast principale</span></div>
-    <div class="cast-strip" id="det-cast"></div>
-  </div>
-</div>
+    
+    
+  
 
-<div id="nf-osd">
-  <div id="nf-osd-title">Titolo</div>
-  <div class="nf-bar-bg"><div id="nf-bar-fill"></div></div>
-  <div class="nf-osd-row">
-    <div class="nf-osd-btns">
-      <div class="nf-btn" data-pact="rw">⏪ -10s</div>
-      <div class="nf-btn" data-pact="pp">⏯️ Pausa/Play</div>
-      <div class="nf-btn" data-pact="ff">⏩ +10s</div>
-      <div class="nf-btn" data-pact="stop">⬅ Esci</div>
-    </div>
-    <div id="nf-time">00:00 / 00:00</div>
-  </div>
-</div>
 
-<div id="settings-view">
-  <div class="set-left">
-    <div style="font-size:30px;font-weight:900;color:var(--accent)">Impostazioni &amp; Personalizzazione</div>
-    <div class="s-opt" data-s="theme"><span>Tema &amp; Logo App</span><span class="s-val" id="v-theme">Sky Q</span></div>
-    <div class="s-opt" data-s="layout"><span>Interfaccia Grafica</span><span class="s-val" id="v-layout">Moderno</span></div>
-    <div class="s-opt" data-s="stream"><span>Formato Stream Player</span><span class="s-val" id="v-stream">Auto</span></div>
-    <div class="s-opt" data-s="font"><span>Dimensione Caratteri</span><span class="s-val" id="v-font">Normale</span></div>
-    <input id="inp-srv" class="in-box" placeholder="URL Server Xtream o Link M3U completo">
-    <input id="inp-usr" class="in-box" placeholder="Username Xtream (opzionale con link completo)">
-    <input id="inp-pwd" class="in-box" type="password" placeholder="Password Xtream (opzionale con link completo)">
-    <div style="display:flex;gap:14px">
-      <div class="act-btn" id="btn-save">💾 Carica Playlist</div>
-      <div class="act-btn" id="btn-demo">🎬 Canali Demo</div>
-    </div>
+
+  >
     <div id="set-msg" style="font-size:18px;color:var(--accent)"></div>
   </div>
   <div class="set-right">
