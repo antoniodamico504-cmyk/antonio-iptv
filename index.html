@@ -439,21 +439,23 @@ function exitApp() {
 
 function setVideoRect() {
   try {
+    const sx = (window.screen && window.screen.width > 1920) ? (window.screen.width / 1920) : 1;
+    const sy = (window.screen && window.screen.height > 1080) ? (window.screen.height / 1080) : 1;
     if (document.body.classList.contains('fs')) {
-      webapis.avplay.setDisplayRect(0, 0, 1920, 1080);
+      webapis.avplay.setDisplayRect(0, 0, Math.round(1920 * sx), Math.round(1080 * sy));
     } else {
       const box = document.getElementById('video-box');
       const r = box ? box.getBoundingClientRect() : null;
-      if (r && r.width > 100) {
-        webapis.avplay.setDisplayRect(Math.round(r.left + 4), Math.round(r.top + 4), Math.round(r.width - 8), Math.round(r.height - 8));
-      } else {
-        webapis.avplay.setDisplayRect(1124, 22, 652, 363);
-      }
+      const x = (r && r.width > 100) ? (r.left + 4) : 1124;
+      const y = (r && r.width > 100) ? (r.top + 4) : 22;
+      const w = (r && r.width > 100) ? (r.width - 8) : 652;
+      const h = (r && r.width > 100) ? (r.height - 8) : 363;
+      webapis.avplay.setDisplayRect(Math.round(x * sx), Math.round(y * sy), Math.round(w * sx), Math.round(h * sy));
     }
-        webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX');
-
+    webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');
   } catch (e) {}
 }
+
 
 
 
