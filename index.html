@@ -29,10 +29,11 @@ body.l-classic{--rad:6px}
 html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif}
 body{display:flex}
 
-html.is-playing #video-box,body.is-playing #video-box,body.is-playing #av-player{background:transparent !important}
+html.is-playing #video-box,body.is-playing #video-box,body.is-playing #av-player,body.fs{background:transparent !important}
 body.fs #sidebar,body.fs #live-cats,body.fs #live-chs,body.fs #live-info,body.fs .tv-stand,body.fs #home-view,body.fs #grid-view,body.fs #detail-view,body.fs #settings-view,body.fs #footer-bar{display:none !important}
-body.fs #main,body.fs #live-view,body.fs #live-top-stage{padding:0 !important;width:1920px !important;height:1080px !important}
-body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none;outline:none;border-radius:0;z-index:900;background:#000 !important}
+body.fs #main,body.fs #live-view,body.fs #live-top-stage{padding:0 !important;width:1920px !important;height:1080px !important;background:transparent !important}
+body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none;outline:none;border-radius:0;z-index:900;background:transparent !important}
+
 
 #sidebar{width:250px;height:1080px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;z-index:40}
 #brand-box{padding:2px 10px 14px 10px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:8px}
@@ -456,7 +457,8 @@ function playVideo(url, fullscreen, title) {
     try { webapis.avplay.stop(); webapis.avplay.close(); } catch (e) {}
     if (av) av.style.display = 'none';
     mv.style.display = 'block';
-    document.body.classList.remove('fs');
+    document.body.classList.remove('fs');    document.documentElement.style.background = '';
+
     mv.src = url.replace(/\.ts(\?|$)/i, '.m3u8$1');
     mv.play().catch(() => {});
     return;
@@ -466,11 +468,13 @@ function playVideo(url, fullscreen, title) {
   if (av) av.style.display = 'block';
 
   if (fullscreen) {
-    document.body.classList.add('fs');
+    document.body.classList.add('fs');    document.documentElement.style.background = 'transparent';
+
     if (S.tab !== 'live') showNetflixOSD(title || (S.detItem && S.detItem.name) || 'Riproduzione');
     else showLiveFsOsd();
   } else {
-    document.body.classList.remove('fs');
+    document.body.classList.remove('fs');    document.documentElement.style.background = '';
+
   }
   try {
     webapis.avplay.stop();
@@ -501,7 +505,8 @@ function stopVideo() {
   clearTimeout(osdTimer);
   clearTimeout(fsOsdTimer);
   document.getElementById('nf-osd').style.display = 'none';
-  document.getElementById('live-fs-osd').style.display = 'none';
+  document.getElementById('live-fs-osd').style.display = 'none';  document.documentElement.style.background = '';
+
   const mv = document.getElementById('mini-vid');
   if (mv) { mv.pause(); mv.src = ''; mv.style.display = 'none'; }
   try { webapis.avplay.stop(); webapis.avplay.close(); } catch (e) {}
