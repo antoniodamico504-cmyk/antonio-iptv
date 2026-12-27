@@ -57,9 +57,11 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .hub-tile{height:80px;border-radius:var(--rad);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border:4px solid transparent}
 .hub-tile.focused{border-color:#ffd000}
 
-.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;justify-items:center}
-.m-card{width:210px;display:flex;flex-direction:column}
-.m-poster{position:relative;width:210px;height:305px;border-radius:16px;overflow:hidden;background:#081633;border:3px solid rgba(255,255,255,.18)}
+.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;justify-items:center}
+.m-card{width:224px;display:flex;flex-direction:column}
+.m-poster{position:relative;width:224px;height:322px;border-radius:16px;overflow:hidden;background:#081633;border:3px solid rgba(255,255,255,.18)}
+
+
 .m-poster::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 56%,rgba(0,0,0,.88) 100%);pointer-events:none}
 .m-card.focused .m-poster{border-color:#ffffff;outline:3px solid var(--accent)}
 .m-poster img{width:100%;height:100%;object-fit:cover;opacity:1 !important;display:block}
@@ -69,7 +71,7 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .m-title{position:absolute;bottom:8px;left:9px;right:9px;font-size:calc(16px * var(--scale));font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
 
 #grid-view{display:none;height:1080px;padding:16px 26px 56px 20px;gap:18px}
-#cat-sidebar{width:270px;background:var(--panel);border:1px solid var(--border);border-radius:var(--rad);padding:12px 10px;overflow-y:auto;flex-shrink:0}
+#cat-sidebar{width:235px;background:var(--panel);border:1px solid var(--border);border-radius:var(--rad);padding:12px 10px;overflow-y:auto;flex-shrink:0}
 #cat-sidebar::-webkit-scrollbar{display:none}
 .cat-pill{padding:10px 14px;border-radius:12px;margin-bottom:6px;background:rgba(255,255,255,.07);border:2px solid transparent}
 .cat-pill.selected{background:rgba(255,255,255,.16);border-color:var(--accent)}
@@ -86,6 +88,8 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 #av-player{width:100%;height:100%}
 #live-info{flex:1;height:490px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .skygo-badge{display:inline-block;background:var(--accent);color:#001440;font-size:13px;font-weight:900;padding:3px 10px;border-radius:6px;margin-bottom:6px}
+  .q-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:900;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+
 #epg-ch-title{font-size:calc(28px * var(--scale));font-weight:900;color:#fff}
 #epg-now-line{font-size:calc(20px * var(--scale));font-weight:800;color:var(--accent);margin-top:4px}
 .epg-prog-bar{width:100%;height:6px;background:rgba(255,255,255,.18);border-radius:99px;margin:8px 0;overflow:hidden}
@@ -347,11 +351,19 @@ const OFFICIAL_LOGOS = [
 ];
 
 function getCleanLogo(name, fallback) {
-  for (let i = 0; i < OFFICIAL_LOGOS.length; i++) {
-    if (OFFICIAL_LOGOS[i][0].test(name || '')) return OFFICIAL_LOGOS[i][1];
-  }
   return fallback || '';
 }
+
+function getQualityBadge(name) {
+  const n = (name || '').toUpperCase();
+  if (n.includes('4K') || n.includes('UHD')) return '<span class="q-badge">4K UHD</span>';
+  if (n.includes('FHD') || n.includes('FULL HD')) return '<span class="q-badge">FHD 1080p</span>';
+  if (n.includes('H265') || n.includes('HEVC')) return '<span class="q-badge">H.265</span>';
+  if (n.includes('HD')) return '<span class="q-badge">HD</span>';
+  if (n.includes('SD')) return '<span class="q-badge">SD</span>';
+  return '';
+}
+
 
 const S = {
   tab: 'home', z: 'content',
@@ -453,11 +465,14 @@ function playVideo(url, fullscreen, title) {
   try {
     webapis.avplay.stop();
     webapis.avplay.close();
-    webapis.avplay.open(url);
+        webapis.avplay.open(url);
     setVideoRect();
+    try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO'); } catch (e) {}
     webapis.avplay.prepareAsync(function() {
+      setVideoRect();
       webapis.avplay.play();
     });
+
     clearInterval(timeTimer);
     timeTimer = setInterval(() => {
       try {
@@ -488,7 +503,8 @@ async function loadEPG(ch) {
   const nEl = document.getElementById('epg-now-line');
   const dEl = document.getElementById('epg-desc-line');
   const lEl = document.getElementById('epg-next-list');
-  tEl.textContent = ch ? ch.name : 'Canale Live';
+    tEl.innerHTML = ch ? (ch.name + getQualityBadge(ch.name)) : 'Canale Live';
+
   if (!ch || !ch.sid || !S.cr || !S.cr.usr) {
     nEl.textContent = 'Adesso: Nessuna guida EPG disponibile';
     dEl.textContent = '';
@@ -745,8 +761,9 @@ function renderLiveView() {
   document.getElementById('live-chs').innerHTML = S.filteredLive.slice(0, 80).map((c, i) => {
     const isPlaying = String(c.id) === String(S.playingChannelId);
     return '<div class="ch-card-skygo ' + (isPlaying ? 'playing-now' : '') + '">' +
-      '<img class="ch-logo-modern" src="' + (c.logo || 'https://placeholder.com') + '" onerror="this.src=\'https://placeholder.com\'">' +
-      '<div class="ch-meta"><div class="ch-num-tag">CH ' + (i + 1) + '</div><div class="ch-name">' + c.name + '</div></div>' +
+          '<img class="ch-logo-modern" src="' + (c.logo || '') + '" onerror="this.style.display=\'none\'">' +
+      '<div class="ch-meta"><div class="ch-num-tag">CH ' + (i + 1) + getQualityBadge(c.name) + '</div><div class="ch-name">' + c.name + '</div></div>' +
+  
     '</div>';
   }).join('');
   updFocus();
