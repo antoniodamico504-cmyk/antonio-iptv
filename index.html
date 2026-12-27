@@ -481,6 +481,9 @@ function playVideo(url, fullscreen, title) {
     webapis.avplay.close();
     webapis.avplay.open(url);
     setVideoRect();
+        try { webapis.avplay.setStreamingProperty('SET_MODE_4K', 'TRUE'); } catch (e) {}
+    try { webapis.avplay.setStreamingProperty('ADAPTIVE_INFO', 'BITRATES=5000000~50000000|STARTBITRATE=HIGHEST'); } catch (e) {}
+
     try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) {}
     webapis.avplay.prepareAsync(function() {
       setVideoRect();
