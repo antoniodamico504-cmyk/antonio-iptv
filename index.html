@@ -1114,5 +1114,18 @@ window.onload = () => {
   }
 };
 </script>
+  <style>
+body { background: #111726 !important; color: #fff !important; font-family: sans-serif !important; }
+#nav-bar, .nav-bar { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 78px !important; flex-direction: column !important; background: #0b101d !important; border-right: 1px solid #1e293b !important; padding: 24px 0 !important; z-index: 90 !important; }
+#home-view, #grid-view, #live-view, #detail-view, #settings-view { margin-left: 78px !important; width: calc(100vw - 78px) !important; }
+.sec-hdr, h2, h3 { border-left: 4px solid #facc15 !important; padding-left: 12px !important; font-weight: 900 !important; }
+.card { border-radius: 14px !important; border: 3px solid transparent !important; overflow: hidden !important; background: #1a243b !important; }
+.card.focus, .card.focused, .card:focus { border-color: #facc15 !important; transform: scale(1.04) !important; }
+#btn-play, .play-btn { background: #facc15 !important; color: #000 !important; font-weight: 900 !important; border-radius: 10px !important; }
+#scr-legend { position: fixed; left: 78px; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(10,15,28,0.96) 40%); padding: 12px 34px; display: flex; gap: 24px; font-size: 14px; color: #cbd5e1; z-index: 95; pointer-events: none; }
+#scr-legend b { color: #fff; }
+</style>
+<div id="scr-legend"><span><b>← →</b> Browse</span><span><b>↑ ↓</b> Categorie</span><span><b>OK</b> Open details</span><span><b>Hold OK</b> Preferiti</span><span><b>Indietro</b> Return</span></div>
+
 </body>
 </html>
